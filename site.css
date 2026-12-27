@@ -270,3 +270,8 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-
 @media (max-width: 480px) { .ministages { gap: 5px; } .ministages span { padding: 8px 6px; font-size: 0.875rem; } }
 .pair .fall .lab { margin: 0; }
 @media (max-width: 480px) { .pair .fall { height: 340px; } }
+
+/* Two decisions side by side under the stages */
+.hl .foot { display: grid; grid-template-columns: 1fr 1fr auto; align-items: start; gap: 24px clamp(32px, 4vw, 64px); }
+.hl .foot .btn { align-self: center; justify-self: start; }
+@media (max-width: 900px) { .hl .foot { grid-template-columns: minmax(0, 1fr); } }
