@@ -7,8 +7,8 @@
   <meta name="description" content="How the PACE framework (Plan, Analyze, Construct, Execute) structures a data project, from the business question to an executive summary that supports a decision.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261023a">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227e">
   <style>
     .post .el-list { margin: 22px 0 26px; border-top: 2px solid #0a0a0a; border-bottom: 1px solid #0a0a0a; }
     .post .el-row { display: grid; grid-template-columns: 36px 190px 1fr; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid #d9d4c7; }
@@ -37,20 +37,17 @@
 </head>
 <body>
 
-<header class="site-header">
-  <a class="brand" href="index.html#top">Yuanyuan Zhang</a>
-  <div class="header-right">
-    <nav aria-label="Hauptnavigation">
-      <a href="index.html#projekte" data-en="Projects" data-de="Projekte">Projects</a>
-      <a href="statistics.html">Statistics &amp; ML</a>
-      <a href="index.html#data-storytelling">Data Storytelling</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#ueber-mich" data-en="About me" data-de="Über mich">About me</a>
-      <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
-    </nav>
-    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
-  </div>
-</header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Yuanyuan Zhang</a>
+  <nav aria-label="Main">
+    <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
+    <a href="statistics.html" data-en="Articles" data-de="Artikel" aria-current="page">Articles</a>
+    <a href="data-storytelling.html">Storytelling</a>
+    <a href="index.html#ueber-mich" data-en="About" data-de="Über mich">About</a>
+    <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
+  </nav>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
+</div></header>
 
 <main id="top">
 <article class="post post-italic-h2 post-small-figs">
@@ -227,10 +224,10 @@
 </article>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer"><div class="wrap">
   <p>© <span id="year">2026</span> Yuanyuan Zhang</p>
-  <p><a href="#top">Back to top ↑</a></p>
-</footer>
+  <p><a href="#top" data-en="Back to top" data-de="Nach oben">Back to top</a></p>
+</div></footer>
 
 <script src="script.js"></script>
 <script src="i18n.js"></script>

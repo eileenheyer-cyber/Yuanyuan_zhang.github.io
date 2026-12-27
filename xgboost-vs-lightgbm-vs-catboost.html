@@ -7,26 +7,23 @@
   <meta name="description" content="XGBoost vs LightGBM vs CatBoost compared: tree growth, histograms, categorical features, ordered boosting, a fair Python test on one table and when to use which.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261116e">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is better, XGBoost, LightGBM or CatBoost?", "acceptedAnswer": {"@type": "Answer", "text": "None of them is better in every situation. On our customer table the three reach the same accuracy within the noise of the test. What differs is how they get there: speed, memory, how they treat categorical columns and how many settings need attention."}}, {"@type": "Question", "name": "Is LightGBM faster than XGBoost?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, especially on large tables with many features. Since version 2.0, XGBoost also uses histograms by default, which closed much of the gap. On our table of 300,000 training customers both needed about two seconds for 200 trees, so measure on your own data."}}, {"@type": "Question", "name": "Do I need to encode categorical columns for CatBoost?", "acceptedAnswer": {"@type": "Answer", "text": "No. You list the categorical columns in cat_features and pass them as text or integers. LightGBM and XGBoost can also split on categories directly if the column has the pandas category type, but CatBoost is the one built around this task."}}, {"@type": "Question", "name": "Why does CatBoost use symmetric trees?", "acceptedAnswer": {"@type": "Answer", "text": "In a symmetric tree every node on a level asks the same question. That makes the tree a short list of questions that is quick to evaluate, and it limits how freely a single tree can adapt to the training data."}}, {"@type": "Question", "name": "Which library should a beginner start with?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the one that fits your data. For a table of numbers, XGBoost or LightGBM with default settings is a good first try. If many columns are categories such as city, product or channel, try CatBoost first."}}]}</script>
 </head>
 <body>
 
-<header class="site-header">
-  <a class="brand" href="index.html#top">Yuanyuan Zhang</a>
-  <div class="header-right">
-    <nav aria-label="Hauptnavigation">
-      <a href="index.html#projekte" data-en="Projects" data-de="Projekte">Projects</a>
-      <a href="statistics.html">Statistics &amp; ML</a>
-      <a href="index.html#data-storytelling">Data Storytelling</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#ueber-mich" data-en="About me" data-de="Über mich">About me</a>
-      <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
-    </nav>
-    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
-  </div>
-</header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Yuanyuan Zhang</a>
+  <nav aria-label="Main">
+    <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
+    <a href="statistics.html" data-en="Articles" data-de="Artikel" aria-current="page">Articles</a>
+    <a href="data-storytelling.html">Storytelling</a>
+    <a href="index.html#ueber-mich" data-en="About" data-de="Über mich">About</a>
+    <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
+  </nav>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
+</div></header>
 
 <main id="top">
 <article class="post post-italic-h2 post-small-figs">
@@ -294,10 +291,10 @@ cat.fit(X_fit, y_fit, eval_set=(X_val, y_val))</code></pre>
 </article>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer"><div class="wrap">
   <p>© <span id="year">2026</span> Yuanyuan Zhang</p>
-  <p><a href="#top">Back to top ↑</a></p>
-</footer>
+  <p><a href="#top" data-en="Back to top" data-de="Nach oben">Back to top</a></p>
+</div></footer>
 
 <script src="script.js"></script>
 <script src="i18n.js"></script>
