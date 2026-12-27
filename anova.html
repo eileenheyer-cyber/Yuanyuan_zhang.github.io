@@ -30,9 +30,9 @@
 
   <a class="cs-back" href="statistics.html">← Statistics</a>
   <p class="overline">Inference &amp; experiments</p>
-  <h1 class="post-title">ANOVA: Comparing Averages Across Three or More Groups</h1>
+  <h1 class="post-title">ANOVA: Comparing Means Across Three or More Groups</h1>
 
-  <p>Do email, social media and search campaigns generate different average order values? And if they do, are these differences meaningful or simply the result of random variation?</p>
+  <p>Do email, social media and search campaigns generate different mean order values? And if they do, are these differences meaningful or simply the result of random variation?</p>
   <p>Comparing two groups is relatively straightforward with a <a href="t-test-vs-z-test.html">t-test</a>. But when we want to compare three or more groups, running multiple t-tests can increase the risk of false positives.</p>
   <p>This is where <strong>ANOVA</strong> (Analysis of Variance) comes in. It tests whether the differences between group means are large relative to the variation within each group. Instead of testing each pair separately, ANOVA evaluates whether there is sufficient statistical evidence that not all group means are equal.</p>
 
@@ -55,7 +55,7 @@
   </div>
 
   <h2 id="why-not-run-several-t-tests" style="scroll-margin-top:90px">Why Not Run Several t-Tests?</h2>
-  <p>Imagine we want to compare the average order value of three marketing channels: email, social media and search.</p>
+  <p>Imagine we want to compare the mean order value of three marketing channels: email, social media and search.</p>
   <p>We could run three separate t-tests: email vs. social, email vs. search, and social vs. search. However, every additional test increases the overall risk of a false positive — concluding that a difference exists when it is actually due to random variation.</p>
   <p>With three independent tests at a 5% significance level, the probability of at least one false positive would be approximately 14.3% if all null hypotheses were true. As the number of comparisons increases, this risk can grow further.</p>
   <p><strong>ANOVA</strong> (Analysis of Variance) addresses this by testing the overall question first: is there sufficient statistical evidence that not all group means are equal?</p>
@@ -63,7 +63,7 @@
   <h2 id="one-way-vs-two-way-anova" style="scroll-margin-top:90px">One-Way vs. Two-Way ANOVA</h2>
   <h3 id="one-way-anova" style="scroll-margin-top:90px">One-way ANOVA</h3>
   <p>One-way ANOVA examines the relationship between one categorical independent variable and one continuous dependent variable.</p>
-  <p>For example, we could investigate whether average order value differs across email, social media and search campaigns. The hypotheses are:</p>
+  <p>For example, we could investigate whether mean order value differs across email, social media and search campaigns. The hypotheses are:</p>
   <ul class="post-points post-points-color">
     <li><strong>H<sub>0</sub>:</strong> The population mean order values are equal across all three channels.
       <p class="post-formula" style="margin:8px 0 0"><strong>H<sub>0</sub>: μ<sub>Email</sub> = μ<sub>Social</sub> = μ<sub>Search</sub></strong></p>
@@ -75,25 +75,25 @@
   <p>A significant result indicates that at least one population mean differs, but it does not tell us which channels differ. Post-hoc tests can investigate individual pairs.</p>
   <h3 id="two-way-anova" style="scroll-margin-top:90px">Two-Way ANOVA</h3>
   <p>Two-way ANOVA examines how two categorical independent variables relate to one continuous dependent variable.</p>
-  <p>For example, we could investigate whether average order value differs by marketing channel (email, social media, search) and customer type (new vs. returning).</p>
+  <p>For example, we could investigate whether mean order value differs by marketing channel (email, social media, search) and customer type (new vs. returning).</p>
   <p>Unlike one-way ANOVA, two-way ANOVA evaluates three effects:</p>
   <ul class="post-points post-points-color">
-    <li><strong>Main effect of marketing channel:</strong> Do average order values differ across channels?</li>
-    <li><strong>Main effect of customer type:</strong> Do new and returning customers have different average order values?</li>
+    <li><strong>Main effect of marketing channel:</strong> Do mean order values differ across channels?</li>
+    <li><strong>Main effect of customer type:</strong> Do new and returning customers have different mean order values?</li>
     <li><strong>Interaction effect:</strong> Does the effect of marketing channel depend on customer type?</li>
   </ul>
   <p>Each effect has its own null and alternative hypotheses. The null hypotheses state that there is no effect or interaction, while the alternative hypotheses state that an effect or interaction exists.</p>
-  <p>The interaction effect is particularly interesting. For example, email marketing might generate higher average order values among returning customers, while search performs better among new customers. This would suggest that the relationship between marketing channel and order value depends on customer type.</p>
+  <p>The interaction effect is particularly interesting. For example, email marketing might generate higher mean order values among returning customers, while search performs better among new customers. This would suggest that the relationship between marketing channel and order value depends on customer type.</p>
 
   <h2 id="the-core-idea-variation-between-groups-v" style="scroll-margin-top:90px">The Core Idea: Variation Between Groups vs. Variation Within Groups</h2>
-  <p>ANOVA does not compare the averages directly. It compares two kinds of variation:</p>
+  <p>ANOVA does not compare the means directly. It compares two kinds of variation:</p>
   <ul class="post-points post-points-color">
-    <li><strong>Variation between groups.</strong> How far the group averages are from the overall average. If the channels really differ, their averages spread out.</li>
+    <li><strong>Variation between groups.</strong> How far the group means are from the overall mean. If the channels really differ, their means spread out.</li>
     <li><strong>Variation within groups.</strong> How much individual orders differ inside the same channel. Even within one channel, some customers spend €30 and others €90. This is the background noise.</li>
   </ul>
   <figure class="post-fig">
     <img src="images/anova/chart-1-between-within.svg" alt="Two strip plots with three groups each on the same axis. In panel A the three group means are close together and the orders are widely spread, F is 0.6. In panel B the means are far apart and the orders are tightly spread, F is 52." loading="lazy">
-    <figcaption><span>Chart 1</span> The same kind of spread can mean very different things. In A the gaps between averages are small compared with the noise, so they could easily be chance. In B they are much larger than the noise, so chance is a poor explanation. The F value measures exactly this ratio. Illustrative data.</figcaption>
+    <figcaption><span>Chart 1</span> The same kind of spread can mean very different things. In A the gaps between means are small compared with the noise, so they could easily be chance. In B they are much larger than the noise, so chance is a poor explanation. The F value measures exactly this ratio. Illustrative data.</figcaption>
   </figure>
   <p>The F-statistic puts the two types of variation into one ratio:</p>
   <p class="post-formula"><strong>F = <span class="frac"><span>Between-group mean square (MSB)</span><span>Within-group mean square (MSW)</span></span></strong></p>
@@ -104,7 +104,7 @@
   <h2 id="one-way-anova-step-by-step" style="scroll-margin-top:90px">One-Way ANOVA, Step by Step</h2>
   <p>We compare 60 orders from three marketing channels, 20 per channel. The figures are illustrative and based on simulated data, not a real retailer.</p>
   <div class="post-table-wrap"><table class="post-table">
-    <thead><tr><th>Channel</th><th>Average order value</th><th>Standard deviation</th></tr></thead>
+    <thead><tr><th>Channel</th><th>Mean order value</th><th>Standard deviation</th></tr></thead>
     <tbody>
       <tr><td>Email</td><td>€66.10</td><td>€19.01</td></tr>
       <tr><td>Social</td><td>€54.95</td><td>€13.15</td></tr>
@@ -112,8 +112,8 @@
     </tbody>
   </table></div>
   <figure class="post-fig">
-    <img src="images/anova/chart-2-orders-by-channel.svg" alt="Strip plot of 60 order values by marketing channel. Averages are 66.1 euros for email, 55.0 for social and 71.6 for search, around an overall mean of 64.2 euros. The orders of all three channels overlap widely." loading="lazy">
-    <figcaption><span>Chart 2</span> Social orders sit lowest and search orders highest, yet every channel contains both cheap and expensive orders. The question is whether the gaps between the three averages are bigger than this spread would produce by chance. Illustrative data.</figcaption>
+    <img src="images/anova/chart-2-orders-by-channel.svg" alt="Strip plot of 60 order values by marketing channel. Means are 66.1 euros for email, 55.0 for social and 71.6 for search, around an overall mean of 64.2 euros. The orders of all three channels overlap widely." loading="lazy">
+    <figcaption><span>Chart 2</span> Social orders sit lowest and search orders highest, yet every channel contains both cheap and expensive orders. The question is whether the gaps between the three means are bigger than this spread would produce by chance. Illustrative data.</figcaption>
   </figure>
 
   <h3 id="step-1-define-the-null-and-alternative-h" style="scroll-margin-top:90px">Step 1: Define the null and alternative hypotheses</h3>
@@ -153,7 +153,7 @@
     <li><strong>Within-group degrees of freedom:</strong> df<sub>W</sub> = N − k = 60 − 3 = 57</li>
   </ul>
   <p>Here, k is the number of groups and N is the total number of observations.</p>
-  <div class="post-note"><p class="post-note-l">Where does 57 come from?</p><p>We have 60 orders divided into three marketing channels, with 20 orders in each channel. Because we calculate a separate average for each channel, one degree of freedom is used per group. This leaves 19 degrees of freedom per channel, giving us 57 in total. These represent the remaining independent information used to estimate the variation within the groups.</p></div>
+  <div class="post-note"><p class="post-note-l">Where does 57 come from?</p><p>We have 60 orders divided into three marketing channels, with 20 orders in each channel. Because we calculate a separate mean for each channel, one degree of freedom is used per group. This leaves 19 degrees of freedom per channel, giving us 57 in total. These represent the remaining independent information used to estimate the variation within the groups.</p></div>
   <p>The mean squares are calculated as follows:</p>
   <p>Between-group mean square:</p>
   <p class="post-formula"><strong>MSB = <span class="frac"><span>SSB</span><span>df<sub>B</sub></span></span> = <span class="frac"><span>2,878.64</span><span>2</span></span> = 1,439.32</strong></p>
@@ -166,7 +166,7 @@
     <li><strong>MSB</strong> (between-group mean square) measures how much the group means vary around the overall mean.</li>
     <li><strong>MSW</strong> (within-group mean square) estimates the variation among individual observations within their respective groups.</li>
   </ul>
-  <p>If the null hypothesis is true, both mean squares estimate the same underlying population variance on average. The F-statistic should therefore generally be around 1, although random variation can make it larger or smaller.</p>
+  <p>If the null hypothesis is true, both mean squares estimate the same underlying population variance in expectation. The F-statistic should therefore generally be around 1, although random variation can make it larger or smaller.</p>
   <p>If the group means differ substantially, MSB tends to become larger relative to MSW, resulting in a higher F-statistic.</p>
   <p>The F-statistic is calculated as the ratio of the two mean squares:</p>
   <p class="post-formula"><strong>F = <span class="frac"><span>MSB</span><span>MSW</span></span> = <span class="frac"><span>1,439.32</span><span>242.10</span></span> ≈ 5.95</strong></p>
@@ -192,7 +192,7 @@
   <p>In our example, the p-value is approximately 0.0045, or 0.45%. In the chart, this is the small area under the curve to the right of the observed F-statistic.</p>
   <figure class="post-fig">
     <img src="images/anova/chart-3-f-distribution.svg" alt="Density curve of the F distribution with 2 and 57 degrees of freedom, falling steeply from 1 at zero. A dashed line marks the critical value 3.16. A red line marks the observed F of 5.95, with a very small shaded area to its right." loading="lazy">
-    <figcaption><span>Chart 3</span> Almost all of the curve lies to the left of our result. Only a thin sliver of area, 0.45%, sits at or beyond F = 5.95, which means this result would be rare if the channels had the same true average.</figcaption>
+    <figcaption><span>Chart 3</span> Almost all of the curve lies to the left of our result. Only a thin sliver of area, 0.45%, sits at or beyond F = 5.95, which means this result would be rare if the channels had the same true mean.</figcaption>
   </figure>
   <p>If all three marketing channels truly had the same population mean order value, an F-statistic of 5.95 or greater would occur in approximately 4–5 out of 1,000 repeated samples under the model assumptions.</p>
 
@@ -211,7 +211,7 @@
   <p>A statistically significant ANOVA result is only the beginning. It tells us that not all group means are equal, but it leaves three important questions unanswered.</p>
   <ul class="post-points post-points-color">
     <li><strong>Which groups differ?</strong> ANOVA does not identify the specific differences between email, social media and search. Post-hoc tests, such as Tukey’s HSD, help us determine which pairs of groups differ significantly.</li>
-    <li><strong>Why do they differ?</strong> A difference in average order value does not establish causation. Marketing channels may reach different audiences, and other factors may influence how much customers spend. A higher average for search does not prove that search causes customers to spend more.</li>
+    <li><strong>Why do they differ?</strong> A difference in mean order value does not establish causation. Marketing channels may reach different audiences, and other factors may influence how much customers spend. A higher mean for search does not prove that search causes customers to spend more.</li>
     <li><strong>Does the difference matter?</strong> Statistical significance does not tell us whether a difference is practically meaningful. With large samples, even small differences can become statistically significant. Consider the effect size, such as eta-squared (η²), alongside the actual differences in order value.</li>
   </ul>
   <p>The goal is not simply to find a significant p-value. It is to understand the size, meaning and limitations of the observed differences.</p>
@@ -219,7 +219,7 @@
   <h2 id="which-groups-differ-post-hoc-tests" style="scroll-margin-top:90px">Which Groups Differ? Post-Hoc Tests</h2>
   <p>ANOVA tells us whether there is evidence that not all group means are equal, but it does not identify which groups differ. To investigate individual pairs, we can use a <strong>post-hoc test</strong>.</p>
   <p>A common choice is <strong>Tukey’s HSD (Honestly Significant Difference)</strong>. It compares all pairs of group means while controlling the family-wise error rate — the probability of making at least one Type I error across the set of comparisons.</p>
-  <p>For our three marketing channels, we compare search with email, social with email, and social with search. Each difference is the first group’s average minus the second’s, so a negative value means the first group has the lower average.</p>
+  <p>For our three marketing channels, we compare search with email, social with email, and social with search. Each difference is the first group’s mean minus the second’s, so a negative value means the first group has the lower mean.</p>
   <div class="post-table-wrap"><table class="post-table">
     <thead><tr><th>Comparison</th><th>Difference in sample means</th><th>Adjusted p-value</th></tr></thead>
     <tbody>
@@ -228,9 +228,9 @@
       <tr><td>Social – Search</td><td>−€16.65</td><td>0.004</td></tr>
     </tbody>
   </table></div>
-  <p>At a significance level of 0.05, only the difference between social and search is statistically significant: social orders average €16.65 less than search orders. The adjusted p-values for the other two comparisons exceed 0.05.</p>
+  <p>At a significance level of 0.05, only the difference between social and search is statistically significant: the mean social order is €16.65 lower than the mean search order. The adjusted p-values for the other two comparisons exceed 0.05.</p>
   <figure class="post-fig">
-    <img src="images/anova/chart-4-tukey-intervals.svg" alt="Three horizontal intervals showing differences in average order value with 95 percent intervals. Search minus email and social minus email cross zero. Social minus search, shown in red, lies entirely below zero." loading="lazy">
+    <img src="images/anova/chart-4-tukey-intervals.svg?v=2" alt="Three horizontal intervals showing differences in mean order value with 95 percent intervals. Search minus email and social minus email cross zero. Social minus search, shown in red, lies entirely below zero." loading="lazy">
     <figcaption><span>Chart 4</span> An interval that crosses zero means the data cannot rule out “no difference”. Only social and search are clearly apart. Social orders are about €5 to €28 lower than search orders.</figcaption>
   </figure>
   <p>The confidence intervals in the chart tell the same story: an interval that crosses zero includes the possibility of no difference, while an interval entirely above or below zero indicates a statistically significant difference at the corresponding confidence level.</p>
@@ -242,7 +242,7 @@
   <h2 id="two-way-anova-adding-a-second-factor" style="scroll-margin-top:90px">Two-Way ANOVA: Adding a Second Factor</h2>
   <p>So far the customer type was ignored. Of our 60 orders, 30 came from new and 30 from returning customers, evenly spread over the channels (10 in each combination). Two-way ANOVA tests the channel, the customer type and their interaction at once.</p>
   <div class="post-table-wrap"><table class="post-table">
-    <thead><tr><th>Average order value</th><th>New customers</th><th>Returning customers</th></tr></thead>
+    <thead><tr><th>Mean order value</th><th>New customers</th><th>Returning customers</th></tr></thead>
     <tbody>
       <tr><td>Email</td><td>€51.70</td><td>€80.50</td></tr>
       <tr><td>Social</td><td>€51.80</td><td>€58.10</td></tr>
@@ -250,7 +250,7 @@
     </tbody>
   </table></div>
   <figure class="post-fig">
-    <img src="images/anova/chart-5-interaction.svg" alt="Line chart of average order value by marketing channel for new and returning customers. The returning-customer line is far above the new-customer line for email, with a gap of about 29 euros, but only about 6 euros apart for social and search." loading="lazy">
+    <img src="images/anova/chart-5-interaction.svg?v=2" alt="Line chart of mean order value by marketing channel for new and returning customers. The returning-customer line is far above the new-customer line for email, with a gap of about 29 euros, but only about 6 euros apart for social and search." loading="lazy">
     <figcaption><span>Chart 5</span> The lines are not parallel. Returning customers spend far more than new customers in the email channel, but hardly more in social and search. When lines diverge like this, the effect of the channel depends on the customer type. That is an interaction.</figcaption>
   </figure>
   <div class="post-table-wrap"><table class="post-table">
@@ -263,9 +263,9 @@
   </table></div>
   <h3 id="interpreting-the-results" style="scroll-margin-top:90px">Interpreting the Results</h3>
   <ul class="post-points post-points-color">
-    <li><strong>Both factors matter.</strong> Marketing channel (F = 8.37, p = 0.0007) and customer type (F = 16.21, p = 0.0002) have statistically significant effects on average order value.</li>
+    <li><strong>Both factors matter.</strong> Marketing channel (F = 8.37, p = 0.0007) and customer type (F = 16.21, p = 0.0002) have statistically significant effects on mean order value.</li>
     <li><strong>The interaction is significant.</strong> With F = 5.02 and p = 0.0100, the effect of marketing channel depends on customer type.</li>
-    <li><strong>There is no universal best channel.</strong> Search has the highest average order value among new customers (€68.70), while email performs best among returning customers (€80.50).</li>
+    <li><strong>There is no universal best channel.</strong> Search has the highest mean order value among new customers (€68.70), while email performs best among returning customers (€80.50).</li>
   </ul>
   <p><strong>The business takeaway:</strong> Marketing strategies should account for customer segments rather than treating all customers alike.</p>
   <p>These results show associations, not necessarily causal effects. With only 10 orders per channel–customer combination, the findings should be interpreted with appropriate caution.</p>
@@ -322,7 +322,7 @@ group1 group2 meandiff p-adj   lower    upper  reject
  Email Social   -11.15 0.0689 -22.9904  0.6904  False
 Search Social   -16.65 0.0037 -28.4904 -4.8096   True
 -----------------------------------------------------</code></pre>
-  <p>In this printout, <code>meandiff</code> is the mean of group2 minus the mean of group1. So the second row reads: social orders average €11.15 less than email orders. Only the last row has <code>reject = True</code>.</p>
+  <p>In this printout, <code>meandiff</code> is the mean of group2 minus the mean of group1. So the second row reads: the mean social order is €11.15 lower than the mean email order. Only the last row has <code>reject = True</code>.</p>
   <p>The ANOVA result indicates a statistically significant difference between the channel means. Tukey’s HSD identifies which pairs differ significantly after adjusting for multiple comparisons.</p>
 
   <h3 id="two-way-anova-2" style="scroll-margin-top:90px">Two-way ANOVA</h3>
@@ -344,8 +344,8 @@ C(channel):C(customer)  1725.8333   2.0   5.0182  0.0100
 Residual                9285.7000  54.0      NaN     NaN</code></pre>
   <p>The output contains an F-statistic and p-value for each effect:</p>
   <ul class="post-points post-points-color">
-    <li><strong>Channel:</strong> tests whether average order value differs across marketing channels.</li>
-    <li><strong>Customer type:</strong> tests whether new and returning customers have different average order values.</li>
+    <li><strong>Channel:</strong> tests whether mean order value differs across marketing channels.</li>
+    <li><strong>Customer type:</strong> tests whether new and returning customers have different mean order values.</li>
     <li><strong>Interaction:</strong> tests whether the channel effect depends on customer type.</li>
   </ul>
   <p>For each effect, a p-value below 0.05 indicates statistically significant evidence against its null hypothesis.</p>
@@ -353,9 +353,9 @@ Residual                9285.7000  54.0      NaN     NaN</code></pre>
 
   <h2 id="how-to-explain-the-results-to-stakeholde" style="scroll-margin-top:90px">How to Explain the Results to Stakeholders</h2>
   <div class="post-callout post-callout-s">
-    <p class="post-callout-q">“Across our 60 orders, average order value differed across the three marketing channels. The one-way ANOVA found statistically significant evidence of a difference (F = 5.95, p = 0.0045). Tukey’s post-hoc test showed that the difference between search and social was statistically significant, at approximately €16.65 per order. The other two pairwise differences were not statistically significant after adjustment.”</p>
-    <p class="post-callout-q">“The two-way ANOVA revealed another important insight: customer type matters, and the effect of marketing channel depends on whether customers are new or returning. Email had the highest average order value among returning customers (€80.50), while search performed best among new customers (€68.70).”</p>
-    <p class="post-callout-q">“These findings can help us develop more targeted marketing strategies. However, average order value alone does not establish which channel generates the most profit or causes customers to spend more.”</p>
+    <p class="post-callout-q">“Across our 60 orders, mean order value differed across the three marketing channels. The one-way ANOVA found statistically significant evidence of a difference (F = 5.95, p = 0.0045). Tukey’s post-hoc test showed that the difference between search and social was statistically significant, at approximately €16.65 per order. The other two pairwise differences were not statistically significant after adjustment.”</p>
+    <p class="post-callout-q">“The two-way ANOVA revealed another important insight: customer type matters, and the effect of marketing channel depends on whether customers are new or returning. Email had the highest mean order value among returning customers (€80.50), while search performed best among new customers (€68.70).”</p>
+    <p class="post-callout-q">“These findings can help us develop more targeted marketing strategies. However, mean order value alone does not establish which channel generates the most profit or causes customers to spend more.”</p>
   </div>
 
   <div class="post-note post-takeaway"><p class="post-note-l">Key Takeaways</p>
@@ -370,7 +370,7 @@ Residual                9285.7000  54.0      NaN     NaN</code></pre>
   <h2 id="related-posts" style="scroll-margin-top:90px">Related posts</h2>
   <ul class="post-points post-points-color">
     <li><a href="hypothesis-testing.html">Hypothesis Testing</a> The logic of H<sub>0</sub>, p-values and significance levels behind every test.</li>
-    <li><a href="t-test-vs-z-test.html">T-Test vs. Z-Test</a> The tests for comparing two averages, where ANOVA handles three or more.</li>
+    <li><a href="t-test-vs-z-test.html">T-Test vs. Z-Test</a> The tests for comparing two means, where ANOVA handles three or more.</li>
     <li><a href="chi-squared-test.html">Chi-Squared Test</a> The test to use when the outcome is a category instead of a number.</li>
     <li><a href="ab-testing.html">A/B Testing</a> How to design an experiment whose results you can test.</li>
   </ul>
