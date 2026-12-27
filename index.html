@@ -7,249 +7,120 @@
   <meta name="description" content="Portfolio of Yuanyuan Zhang: data warehousing, SQL, Python and Power BI. Projects, skills and contact." data-en-content="Portfolio of Yuanyuan Zhang: data warehousing, SQL, Python and Power BI. Projects, skills and contact." data-de-content="Portfolio von Yuanyuan Zhang: Data Warehousing, SQL, Python und Power BI. Projekte, Skills und Kontakt.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261023a">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261227a">
 </head>
-<body class="home">
+<body>
 
-<header class="site-header">
+<header class="site-header"><div class="wrap">
   <a class="brand" href="#top">Yuanyuan Zhang</a>
-  <div class="header-right">
-    <nav aria-label="Hauptnavigation">
-      <a href="#projekte" data-en="Projects" data-de="Projekte">Projects</a>
-      <a href="statistics.html">Statistics &amp; ML</a>
-      <a href="#skills">Skills</a>
-      <a href="#ueber-mich" data-en="About me" data-de="Über mich">About me</a>
-      <a href="#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
-    </nav>
-    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
-  </div>
-</header>
+  <nav aria-label="Main">
+    <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
+    <a href="statistics.html" data-en="Articles" data-de="Artikel">Articles</a>
+    <a href="data-storytelling.html">Storytelling</a>
+    <a href="#ueber-mich" data-en="About" data-de="Über mich">About</a>
+    <a href="#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
+  </nav>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
+</div></header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <span class="hero-quotemark" aria-hidden="true">&ldquo;</span>
-        <p class="overline">Data Analyst · Business Intelligence · Statistics</p>
-        <h1 data-en="From data to &lt;span class=&quot;accent&quot;&gt;clarity&lt;/span&gt;.&lt;br&gt;From clarity to &lt;span class=&quot;accent&quot;&gt;decisions&lt;/span&gt;." data-de="Von Daten zu &lt;span class=&quot;accent&quot;&gt;Klarheit&lt;/span&gt;.&lt;br&gt;Von Klarheit zu &lt;span class=&quot;accent&quot;&gt;Entscheidungen&lt;/span&gt;.">From data to <span class="accent">clarity</span>.<br>From clarity to <span class="accent">decisions</span>.</h1>
-        <p class="lead" data-en="I’m interested in what happens behind the numbers — from understanding a business question and structuring the data to building reliable insights that help people make better decisions." data-de="Mich interessiert, was hinter den Zahlen passiert – von der Geschäftsfrage über die Strukturierung der Daten bis zu verlässlichen Erkenntnissen, die Menschen helfen, bessere Entscheidungen zu treffen.">I’m interested in what happens behind the numbers — from understanding a business question and structuring the data to building reliable insights that help people make better decisions.</p>
-        <ul class="hero-chips" aria-label="Tools">
-          <li>SQL</li><li>Python</li><li>Power BI</li><li>Excel</li>
-        </ul>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projekte" data-en="Discover projects" data-de="Projekte entdecken">Discover projects</a>
-          <a class="btn" href="#ueber-mich" data-en="About me" data-de="Über mich">About me</a>
-          <a class="btn" href="cv/Yuanyuan_Zhang_CV_English.pdf" download="Yuanyuan_Zhang_CV_English.pdf" data-en-href="cv/Yuanyuan_Zhang_CV_English.pdf" data-de-href="cv/Yuanyuan_Zhang_Lebenslauf.pdf" data-en="Download CV ↓" data-de="Lebenslauf herunterladen ↓">Download CV ↓</a>
-        </div>
-      </div>
+<section class="intro wrap">
+  <h1 data-en="I find out why the numbers moved, and what to do next." data-de="Ich finde heraus, warum sich Zahlen verändern und was jetzt zu tun ist.">I find out why the numbers moved, and what to do next.</h1>
+  <div class="intro-foot">
+    <p data-en="Data analyst in Germany with a background in fashion retail and e-commerce. I’m looking for a role as a Data Analyst or Business Analyst." data-de="Data Analyst in Deutschland mit Erfahrung in Modehandel und E-Commerce. Ich suche eine Stelle als Data Analyst oder Business Analyst.">Data analyst in Germany with a background in fashion retail and e-commerce. I’m looking for a role as a Data Analyst or Business Analyst.</p>
+    <div class="actions"><a class="btn solid" href="cv/Yuanyuan_Zhang_CV_English.pdf" download="Yuanyuan_Zhang_CV_English.pdf" data-en-href="cv/Yuanyuan_Zhang_CV_English.pdf" data-de-href="cv/Yuanyuan_Zhang_Lebenslauf.pdf" data-en="Download CV" data-de="Lebenslauf laden">Download CV</a><a class="btn" href="#kontakt" data-en="Contact me" data-de="Kontakt aufnehmen">Contact me</a></div>
+  </div>
+</section>
 
-      <div class="viz-wrap" id="viz-wrap">
-        <canvas id="dataflow-canvas"></canvas>
-        <div class="milestone" style="left: 4%;">
-          <span class="milestone-label" data-en="Raw<br>data" data-de="Rohdaten">Raw<br>data</span>
-        </div>
-        <div class="milestone" style="left: 28%;">
-          <span class="milestone-label" data-en="Structure<br>&amp;amp; model" data-de="Struktur<br>&amp;amp; Modell">Structure<br>&amp; model</span>
-        </div>
-        <div class="milestone" style="left: 55%;">
-          <span class="milestone-label" data-en="Analysis<br>&amp;amp; insight" data-de="Analyse &amp;amp;<br>Erkenntnis">Analysis<br>&amp; insight</span>
-        </div>
-        <div class="milestone" style="left: 80%;">
-          <span class="milestone-label" data-en="Business<br>decision" data-de="Business-&lt;br&gt;Entscheidung">Business<br>decision</span>
-        </div>
-      </div>
+<section class="answer" id="projekte"><div class="wrap">
+  <div class="text">
+    <p class="name">NordHome Retail Analytics</p>
+    <h2 data-en="Why did revenue fall?" data-de="Warum ist der Umsatz gesunken?">Why did revenue fall?</h2>
+    <p data-en="Mostly because orders got smaller. NordHome also sold to fewer customers, but they ordered more often. So the first thing to work on is basket size." data-de="Vor allem, weil die Bestellungen kleiner wurden. NordHome hatte auch weniger Kunden, doch diese bestellten häufiger. Der erste Ansatzpunkt ist deshalb die Warenkorbgröße.">Mostly because orders got smaller. NordHome also sold to fewer customers, but they ordered more often. So the first thing to work on is basket size.</p>
+    <p data-en="I cleaned seven messy source tables, built the data warehouse in PostgreSQL and the report in Power BI. NordHome is a fictional online retailer." data-de="Dafür habe ich sieben fehlerhafte Quelltabellen bereinigt, das Data Warehouse in PostgreSQL und den Report in Power BI gebaut. NordHome ist ein fiktiver Onlinehändler.">I cleaned seven messy source tables, built the data warehouse in PostgreSQL and the report in Power BI. NordHome is a fictional online retailer.</p>
+    <a class="btn solid" href="nordhome-retail.html" data-en="See the NordHome project" data-de="Zum NordHome-Projekt">See the NordHome project</a>
+  </div>
+  <figure class="chart">
+    <figcaption data-en="Smaller orders cost NordHome the most revenue" data-de="Kleinere Bestellungen kosteten NordHome am meisten Umsatz">Smaller orders cost NordHome the most revenue</figcaption>
+    <div class="fall">
+      <div class="" style="--n:0;--from:0;--size:8.3"><div class="bar"></div><p class="lab"><b data-en="−€8.3K" data-de="−8,3 Tsd. €">−€8.3K</b><span data-en="Fewer customers" data-de="Weniger Kunden">Fewer customers</span></p></div>
+      <div class="up" style="--n:1;--from:2.6;--size:5.7"><div class="bar"></div><p class="lab"><b data-en="+€5.7K" data-de="+5,7 Tsd. €">+€5.7K</b><span data-en="More frequent orders" data-de="Häufigere Bestellungen">More frequent orders</span></p></div>
+      <div class="main" style="--n:2;--from:2.6;--size:16.9"><div class="bar"></div><p class="lab"><b data-en="−€16.9K" data-de="−16,9 Tsd. €">−€16.9K</b><span data-en="Smaller orders" data-de="Kleinere Bestellungen">Smaller orders</span></p></div>
+      <div class="sum" style="--n:3;--from:0;--size:19.5"><div class="bar"></div><p class="lab"><b data-en="−€19.5K" data-de="−19,5 Tsd. €">−€19.5K</b><span data-en="Total change" data-de="Veränderung gesamt">Total change</span></p></div>
     </div>
-  </section>
+    <p class="note" data-en="Change in net revenue, first half of 2024 against first half of 2023" data-de="Veränderung des Nettoumsatzes, 1. Halbjahr 2024 gegenüber 1. Halbjahr 2023">Change in net revenue, first half of 2024 against first half of 2023</p>
+  </figure>
+</div></section>
 
-  <!-- WHAT I DO -->
-  <section id="what-i-do" class="what-i-do">
-    <h2 class="section-title" data-en="What I do" data-de="Was ich mache">What I do</h2>
-    <div class="do-grid">
-      <div class="do-card">
-        <h3 data-en="Data modeling and SQL" data-de="Datenmodellierung und SQL">Data modeling and SQL</h3>
-        <p data-en="Star schemas, ETL and clean queries in PostgreSQL." data-de="Star Schemas, ETL und saubere Abfragen in PostgreSQL.">Star schemas, ETL and clean queries in PostgreSQL.</p>
-      </div>
-      <div class="do-card">
-        <h3 data-en="Analysis and Python" data-de="Analyse und Python">Analysis and Python</h3>
-        <p data-en="Exploratory analysis, statistics and regression." data-de="Explorative Analyse, Statistik und Regression.">Exploratory analysis, statistics and regression.</p>
-      </div>
-      <div class="do-card">
-        <h3 data-en="Dashboards and storytelling" data-de="Dashboards und Storytelling">Dashboards and storytelling</h3>
-        <p data-en="Power BI reports that help people decide." data-de="Power-BI-Berichte, die Entscheidungen erleichtern.">Power BI reports that help people decide.</p>
-      </div>
+<section class="answer flip"><div class="wrap">
+  <div class="text">
+    <p class="name">AlpenTech Controlling</p>
+    <h2 data-en="Sales hit the plan. Where did the profit go?" data-de="Der Umsatz lag im Plan. Wo blieb der Gewinn?">Sales hit the plan. Where did the profit go?</h2>
+    <p data-en="Into costs. Raw materials were the largest single driver, €490K over plan. The 2026 forecast now points to an operating loss of €107K." data-de="In die Kosten. Rohstoffe waren der größte Einzeltreiber, 490 Tsd. € über Plan. Der Forecast für 2026 zeigt inzwischen einen operativen Verlust von 107 Tsd. €.">Into costs. Raw materials were the largest single driver, €490K over plan. The 2026 forecast now points to an operating loss of €107K.</p>
+    <p data-en="A five-page Power BI report for a fictional manufacturer, covering plan, forecast, cash flow and scenarios." data-de="Ein fünfseitiger Power-BI-Report für einen fiktiven Hersteller: Plan, Forecast, Cashflow und Szenarien.">A five-page Power BI report for a fictional manufacturer, covering plan, forecast, cash flow and scenarios.</p>
+    <a class="btn solid" href="alpentech-controlling.html" data-en="See the AlpenTech project" data-de="Zum AlpenTech-Projekt">See the AlpenTech project</a>
+  </div>
+  <figure class="chart">
+    <figcaption data-en="AlpenTech earned about a third less than planned" data-de="AlpenTech verdiente rund ein Drittel weniger als geplant">AlpenTech earned about a third less than planned</figcaption>
+    <div class="plan">
+      <div class="row"><div><span data-en="Planned EBITDA" data-de="EBITDA geplant">Planned EBITDA</span></div><div class="track"><i class="p" data-en="€3.13M" data-de="3,13 Mio. €">€3.13M</i></div></div>
+      <div class="row"><div><span data-en="Actual EBITDA" data-de="EBITDA erreicht">Actual EBITDA</span></div><div class="track"><i class="a" data-en="€2.01M" data-de="2,01 Mio. €">€2.01M</i><i class="gap" data-en="−€1.12M" data-de="−1,12 Mio. €">−€1.12M</i></div></div>
     </div>
-  </section>
+    <p class="note" data-en="EBITDA, fiscal year 2025, with revenue exactly on plan at €20.16M" data-de="EBITDA im Geschäftsjahr 2025, bei einem Umsatz genau im Plan von 20,16 Mio. €">EBITDA, fiscal year 2025, with revenue exactly on plan at €20.16M</p>
+  </figure>
+</div></section>
 
-  <!-- PROJEKTE -->
-  <section id="projekte">
-    <p class="overline" data-en="Selected work" data-de="Ausgewählte Arbeiten">Selected work</p>
-    <h2 class="section-title" data-en="Projects" data-de="Projekte">Projects</h2>
+<section class="block"><div class="wrap">
+  <h2 data-en="More projects" data-de="Weitere Projekte">More projects</h2>
+  <ul class="rows">
+    <li><h3><span data-en="Cloud data platform on Azure" data-de="Cloud-Datenplattform mit Azure">Cloud data platform on Azure</span></h3><div><p data-en="WooCommerce and Google Analytics data goes into Azure SQL and ends in Power BI. In progress." data-de="Daten aus WooCommerce und Google Analytics fließen in Azure SQL und enden in Power BI. In Arbeit.">WooCommerce and Google Analytics data goes into Azure SQL and ends in Power BI. In progress.</p></div></li>
+    <li><h3><a href="star-schema-vs-data-vault.html">Star Schema vs. Data Vault 2.0</a></h3><div><p data-en="The same market-basket analysis modeled twice, to see what each approach makes easy and what it makes hard." data-de="Dieselbe Warenkorbanalyse, zweimal modelliert: Was macht welcher Ansatz leicht, was schwer?">The same market-basket analysis modeled twice, to see what each approach makes easy and what it makes hard.</p></div></li>
+    <li><h3><a href="https://luandla.de/" target="_blank" rel="noopener">Luandla</a></h3><div><p data-en="I co-founded this online shop and built it from the ground up, from business strategy to SEO, marketing and analytics." data-de="Diesen Onlineshop habe ich mitgegründet und von Grund auf aufgebaut, von der Geschäftsstrategie bis zu SEO, Marketing und Analytics.">I co-founded this online shop and built it from the ground up, from business strategy to SEO, marketing and analytics.</p></div></li>
+  </ul>
+</div></section>
 
-    <div class="project-grid">
+<section class="block shelf" id="statistics"><div class="wrap">
+  <h2 data-en="I write to understand" data-de="Ich schreibe, um zu verstehen">I write to understand</h2>
+  <div id="data-storytelling">
+    <p data-en="43 articles on statistics and machine learning, in plain words. A good place to start:" data-de="43 Artikel über Statistik und Machine Learning, in einfachen Worten und auf Englisch. Ein guter Einstieg:">43 articles on statistics and machine learning, in plain words. A good place to start:</p>
+    <ul><li><a href="datenviz-eda.html">Exploratory Data Analysis</a></li><li><a href="descriptive-statistics.html">Descriptive Statistics</a></li><li><a href="ab-testing.html">A/B Testing</a></li></ul>
+    <p class="more"><a class="btn" href="statistics.html" data-en="All articles" data-de="Alle Artikel">All articles</a></p>
+  </div>
+</div></section>
 
-      <a class="project-card" href="nordhome-retail.html">
-        <span class="project-card-img"><img src="images/nordhome-cover.webp" alt="NordHome Retail Analytics: cover with the Executive Overview and Sales &amp; Product Performance dashboards" width="1658" height="976" loading="lazy" style="object-position:center"></span>
-        <span class="project-card-body">
-          <span class="project-type" data-en="01 — From raw data to BI" data-de="01 — Von Rohdaten zu BI">01 — From raw data to BI</span>
-          <span class="project-title">NordHome Retail Analytics</span>
-          <p data-en="Data warehouse built on Kimball, ETL in PostgreSQL and a Power BI report for the H1 2024 review." data-de="Data Warehouse nach Kimball, ETL in PostgreSQL und ein Power-BI-Report für den Halbjahresrückblick 2024.">Data warehouse built on Kimball, ETL in PostgreSQL and a Power BI report for the H1 2024 review.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>PostgreSQL</span><span>SQL</span><span>Python</span><span>Power BI</span></span><span class="project-arrow" aria-hidden="true">→</span></span>
-      </a>
+<section class="block about" id="ueber-mich"><div class="wrap">
+  <img src="images/eileen-about.jpg" alt="Yuanyuan Zhang" width="1200" height="1799" loading="lazy">
+  <div class="body">
+    <h2 data-en="Part cook, part detective" data-de="Halb Köchin, halb Detektivin">Part cook, part detective</h2>
+    <p data-en="I’ve lived in Germany for seven years. Before data, I worked in high-end fashion retail and co-founded an online shop, so I know the business questions from the other side of the dashboard." data-de="Ich lebe seit sieben Jahren in Deutschland. Vor den Daten habe ich im gehobenen Modehandel gearbeitet und einen Onlineshop mitgegründet. Die Business-Fragen kenne ich also auch von der anderen Seite des Dashboards.">I’ve lived in Germany for seven years. Before data, I worked in high-end fashion retail and co-founded an online shop, so I know the business questions from the other side of the dashboard.</p>
+    <p data-en="The detective likes to take things apart until they make sense. The cook likes to turn simple ingredients into something good, and a clear dashboard gives me the same feeling." data-de="Die Detektivin nimmt Dinge auseinander, bis sie Sinn ergeben. Die Köchin macht aus einfachen Zutaten etwas Gutes, und ein klares Dashboard gibt mir genau dieses Gefühl.">The detective likes to take things apart until they make sense. The cook likes to turn simple ingredients into something good, and a clear dashboard gives me the same feeling.</p>
+    <p data-en="I’m studying Digital Business Administration part-time at IU International University of Applied Sciences." data-de="Berufsbegleitend studiere ich Digital Business Administration an der IU Internationalen Hochschule.">I’m studying Digital Business Administration part-time at IU International University of Applied Sciences.</p>
+    <dl class="skills" id="skills">
+      <div><dt data-en="Data" data-de="Daten">Data</dt><dd data-en="SQL (PostgreSQL), ETL and data quality, dimensional modeling, Data Vault 2.0 (conceptual)" data-de="SQL (PostgreSQL), ETL und Datenqualität, dimensionale Modellierung, Data Vault 2.0 (konzeptionell)">SQL (PostgreSQL), ETL and data quality, dimensional modeling, Data Vault 2.0 (conceptual)</dd></div>
+      <div><dt data-en="Analysis" data-de="Analyse">Analysis</dt><dd>Power BI, DAX, Power Query, Python (pandas), Excel</dd></div>
+      <div><dt data-en="Learning now" data-de="Lerne ich gerade">Learning now</dt><dd data-en="Statistics, machine learning, deep learning, Azure" data-de="Statistik, Machine Learning, Deep Learning, Azure">Statistics, machine learning, deep learning, Azure</dd></div>
+      <div><dt data-en="Languages" data-de="Sprachen">Languages</dt><dd data-en="German, English" data-de="Deutsch, Englisch">German, English</dd></div>
+    </dl>
+  </div>
+</div></section>
 
-      <a class="project-card" href="alpentech-controlling.html">
-        <span class="project-card-img"><img src="images/alpentech-cover.webp" alt="AlpenTech Controlling: Power BI finance reporting cover with the Management Cockpit" width="1672" height="941" loading="lazy"></span>
-        <span class="project-card-body">
-          <span class="project-type" data-en="02 — From data to business decisions" data-de="02 — Von Daten zu Geschäftsentscheidungen">02 — From data to business decisions</span>
-          <span class="project-title">AlpenTech Controlling – Power BI Finance Reporting</span>
-          <p data-en="Five-page controlling report: plan-vs-actual forecast, cash flow and scenario analysis for a fictional industrial B2B manufacturer." data-de="Fünfseitiger Controllingbericht: Plan-Ist-Forecast, Cashflow und Szenarioanalyse für einen fiktiven Industrie-B2B-Hersteller.">Five-page controlling report: plan-vs-actual forecast, cash flow and scenario analysis for a fictional industrial B2B manufacturer.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></span><span class="project-arrow" aria-hidden="true">→</span></span>
-      </a>
-
-      <div class="project-card">
-        <span class="project-card-img"><img src="images/azure-cloud-cover.webp" alt="Cloud Data Platform on Azure: batch pipeline from WooCommerce and GA4 through Azure Functions, Data Lake, Data Factory and Azure SQL to Power BI" width="1672" height="941" loading="lazy"></span>
-        <span class="project-card-body">
-          <span class="project-type" data-en="03 — From business systems to analytics" data-de="03 — Von Geschäftssystemen zu Analytics">03 — From business systems to analytics</span>
-          <span class="project-title" data-en="Cloud Data Platform on Azure" data-de="Cloud-Datenplattform mit Azure">Cloud Data Platform on Azure</span>
-          <p data-en="Batch pipeline: WooCommerce &amp; GA4 pulled via API into the cloud, transformed in Azure SQL, Power BI as the endpoint." data-de="Batch-Pipeline: WooCommerce &amp; GA4 per API in die Cloud, Transformation in Azure SQL, Power BI als Endpunkt.">Batch pipeline: WooCommerce &amp; GA4 pulled via API into the cloud, transformed in Azure SQL, Power BI as the endpoint.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>Azure SQL</span><span>API</span><span>Power BI</span></span><span class="project-soon" data-en="In progress" data-de="In Arbeit">In progress</span></span>
-      </div>
-
-    </div>
-
-    <p class="section-more"><a class="btn" href="projects.html" data-en="All projects →" data-de="Alle Projekte →">All projects →</a></p>
-  </section>
-
-  <!-- STATISTICS -->
-  <section id="statistics" class="knowledge">
-    <p class="overline">Knowledge</p>
-    <h2 class="section-title">Statistics and Machine Learning</h2>
-    <p class="section-intro">Statistics is fantastic.</p>
-
-    <div class="project-grid">
-
-      <a class="project-card" href="datenviz-eda.html">
-        <span class="project-card-img"><img src="images/eda-cover.webp" alt="Exploratory Data Analysis: distributions, group comparisons, relationships and outliers, with Python, pandas, NumPy and Matplotlib" width="1672" height="941" loading="lazy"></span>
-        <span class="project-card-body">
-          <span class="project-type">Exploratory analysis · Retail</span>
-          <span class="project-title">Exploratory Data Analysis</span>
-          <p>Systematic exploration of NordHome's retail data — distributions, group comparisons, relationships and outliers.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span></span><span class="project-arrow" aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="project-card" href="descriptive-statistics.html">
-        <span class="project-card-img"><img src="images/descriptive-statistics-cover.webp?v=20261012" alt="Descriptive Statistics: measures of central tendency, dispersion and position" width="2354" height="1572" loading="lazy" style="object-position:top center"></span>
-        <span class="project-card-body">
-          <span class="project-type">Descriptive statistics</span>
-          <span class="project-title">Descriptive statistics</span>
-          <p>How to read the story hidden in data: center, spread and position.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>Mean</span><span>Std. deviation</span><span>Quartiles</span></span><span class="project-arrow" aria-hidden="true">→</span></span>
-      </a>
-
-      <a class="project-card" href="ab-testing.html">
-        <span class="project-card-img"><img src="images/ab-testing-cover.webp" alt="A/B testing: users randomly split into a control group and a treatment group" width="2812" height="1560" loading="lazy"></span>
-        <span class="project-card-body">
-          <span class="project-type">Experimentation</span>
-          <span class="project-title">A/B Testing</span>
-          <p>How to design an experiment and tell whether a change really made things better.</p>
-        </span>
-        <span class="project-card-foot"><span class="project-tags"><span>Hypothesis</span><span>Randomization</span><span>p-value</span></span><span class="project-arrow" aria-hidden="true">→</span></span>
-      </a>
-
-    </div>
-
-    <p class="section-more"><a class="btn" href="statistics.html">More in Statistics →</a></p>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <p class="overline" data-en="Toolkit" data-de="Werkzeugkasten">Toolkit</p>
-    <h2 class="section-title">Skills</h2>
-    <div class="skills">
-      <div>
-        <h3 data-en="Data foundations" data-de="Datengrundlagen">Data foundations</h3>
-        <ul>
-          <li>SQL (PostgreSQL), Window Functions</li>
-          <li data-en="Data Modeling &amp; Dimensional Modeling" data-de="Datenmodellierung &amp; dimensionale Modellierung">Data Modeling &amp; Dimensional Modeling</li>
-          <li data-en="Kimball Star Schema, SCD Type 2" data-de="Kimball Star Schema, SCD Typ 2">Kimball Star Schema, SCD Type 2</li>
-          <li data-en="ETL &amp; Data Quality" data-de="ETL &amp; Datenqualität">ETL &amp; Data Quality</li>
-          <li data-en="Data Vault 2.0 (Conceptual)" data-de="Data Vault 2.0 (konzeptionell)">Data Vault 2.0 (Conceptual)</li>
-        </ul>
-      </div>
-      <div>
-        <h3 data-en="Analytics &amp;amp; BI" data-de="Analytics &amp;amp; BI">Analytics &amp; BI</h3>
-        <ul>
-          <li>Power BI, DAX, Power Query</li>
-          <li>Python (Pandas, Jupyter)</li>
-          <li data-en="Exploratory Data Analysis" data-de="Explorative Datenanalyse">Exploratory Data Analysis</li>
-          <li>Excel</li>
-        </ul>
-      </div>
-      <div>
-        <h3 data-en="Business &amp;amp; storytelling" data-de="Business &amp;amp; Storytelling">Business &amp; storytelling</h3>
-        <ul>
-          <li data-en="Business-oriented Analysis" data-de="Betriebswirtschaftlich orientierte Analyse">Business-oriented Analysis</li>
-          <li>Data Storytelling</li>
-          <li data-en="Dashboard Design" data-de="Dashboard-Design">Dashboard Design</li>
-          <li data-en="Structured Reporting" data-de="Strukturiertes Berichten">Structured Reporting</li>
-          <li data-en="German &amp; English" data-de="Deutsch &amp; Englisch">German &amp; English</li>
-        </ul>
-      </div>
-      <div class="skills-building">
-        <h3 data-en="Currently building" data-de="Aktuell im Aufbau">Currently building</h3>
-        <ul>
-          <li data-en="Statistics &amp; Statistical Analysis" data-de="Statistik &amp; statistische Analyse">Statistics &amp; Statistical Analysis</li>
-          <li>Machine Learning</li>
-          <li>Deep Learning</li>
-          <li data-en="Azure &amp; Cloud Data Solutions" data-de="Azure &amp; Cloud-Datenlösungen">Azure &amp; Cloud Data Solutions</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ÜBER MICH -->
-  <section id="ueber-mich" class="about">
-    <div class="about-grid">
-      <h2 class="section-title about-title" data-en="About me" data-de="Über mich">About me</h2>
-      <div class="about-photo"><img src="images/eileen-about.jpg" alt="Portrait of Yuanyuan Zhang" loading="lazy"></div>
-      <div class="about-text">
-        <p data-en="I have been living in Germany for seven years and come from a background in high-end fashion retail and e-commerce. Today, I’m building on that experience through my part-time studies in Digital Business Administration at IU International University of Applied Sciences." data-de="Ich lebe seit sieben Jahren in Deutschland und komme aus dem gehobenen Modehandel und E-Commerce. Heute baue ich auf dieser Erfahrung auf, in meinem berufsbegleitenden Studium Digital Business Administration an der IU Internationalen Hochschule.">I have been living in Germany for seven years and come from a background in high-end fashion retail and e-commerce. Today, I’m building on that experience through my part-time studies in Digital Business Administration at IU International University of Applied Sciences.</p>
-        <p data-en="Along the way, I developed a stronger analytical mindset, especially in digital marketing and customer analysis, and became increasingly interested in how data can reveal customer behavior and help answer real business questions." data-de="Dabei habe ich ein stärkeres analytisches Denken entwickelt, besonders im digitalen Marketing und in der Kundenanalyse, und mich zunehmend dafür interessiert, wie Daten Kundenverhalten sichtbar machen und helfen, echte Business-Fragen zu beantworten.">Along the way, I developed a stronger analytical mindset, especially in digital marketing and customer analysis, and became increasingly interested in how data can reveal customer behavior and help answer real business questions.</p>
-        <p data-en="What I enjoy most is the full data journey, from raw data and modelling to analysis and visualization. For me, it’s a bit like cooking, which I love: taking simple ingredients and turning them into something delicious. I get the same feeling when a dashboard comes together and helps a business see new opportunities for growth." data-de="Am meisten Freude macht mir die gesamte Daten-Reise, von Rohdaten und Modellierung bis zu Analyse und Visualisierung. Für mich ist das ein bisschen wie Kochen, das ich liebe: einfache Zutaten nehmen und daraus etwas Köstliches machen. Dasselbe Gefühl habe ich, wenn ein Dashboard entsteht und einem Unternehmen hilft, neue Wachstumschancen zu erkennen.">What I enjoy most is the full data journey, from raw data and modelling to analysis and visualization. For me, it’s a bit like cooking, which I love: taking simple ingredients and turning them into something delicious. I get the same feeling when a dashboard comes together and helps a business see new opportunities for growth.</p>
-        <p data-en="I’m naturally curious and enjoy figuring things out. I like to break things down, understand how they work, and eventually build them myself. I enjoy learning by doing, and I want to understand how business, data, and technology connect — and use that understanding to build things that are genuinely useful." data-de="Ich bin von Natur aus neugierig und finde gern Dinge heraus. Ich zerlege sie gern, verstehe, wie sie funktionieren, und baue sie irgendwann selbst. Ich lerne am liebsten durch Machen und möchte verstehen, wie Business, Daten und Technologie zusammenhängen – und dieses Verständnis nutzen, um Dinge zu bauen, die wirklich nützlich sind.">I’m naturally curious and enjoy figuring things out. I like to break things down, understand how they work, and eventually build them myself. I enjoy learning by doing, and I want to understand how business, data, and technology connect — and use that understanding to build things that are genuinely useful.</p>
-        <p data-en="My calling in data: being a cook and a detective at the same time." data-de="Meine Berufung in den Daten: Köchin und Detektivin zugleich zu sein.">My calling in data: being a cook and a detective at the same time.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAKT -->
-  <section id="kontakt" class="contact">
-    <p class="overline" data-en="Let's talk" data-de="Lass uns sprechen">Let's talk</p>
-    <h2 class="section-title" data-en="Contact" data-de="Kontakt">Contact</h2>
-    <p data-en="I’m currently looking for opportunities where I can bring together business understanding, data and technology — and keep learning along the way." data-de="Ich suche aktuell Möglichkeiten, Business-Verständnis, Daten und Technologie zusammenzubringen – und dabei weiterzulernen.">I’m currently looking for opportunities where I can bring together business understanding, data and technology — and keep learning along the way.</p>
-    <p data-en="If you’re working on interesting data problems, I’d be happy to connect." data-de="Wenn Sie an spannenden Datenproblemen arbeiten, freue ich mich über eine Nachricht.">If you’re working on interesting data problems, I’d be happy to connect.</p>
-    <ul class="contact-list">
-      <li><a href="mailto:eileen.heyer@icloud.com" data-en="Email" data-de="E-Mail">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/yuanyuan-zhang-876176242/">LinkedIn</a></li>
-      <li><a href="https://github.com/eileenheyer-cyber">GitHub</a></li>
-    </ul>
-  </section>
+<section class="contact" id="kontakt"><div class="wrap">
+  <h2 data-en="Have a number you can’t explain?" data-de="Eine Zahl, die Sie nicht erklären können?">Have a number you can’t explain?</h2>
+  <div>
+    <p data-en="Write to me about a role, a project or a data problem." data-de="Schreiben Sie mir, ob Stelle, Projekt oder Datenproblem.">Write to me about a role, a project or a data problem.</p>
+    <div class="actions"><a class="btn solid" href="mailto:eileen.heyer@icloud.com" data-en="Email me" data-de="E-Mail schreiben">Email me</a><a class="btn" href="https://www.linkedin.com/in/yuanyuan-zhang-876176242/">LinkedIn</a><a class="btn" href="https://github.com/eileenheyer-cyber">GitHub</a></div>
+  </div>
+</div></section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer"><div class="wrap">
   <p>© <span id="year">2026</span> Yuanyuan Zhang</p>
-  <p><a href="#top" data-en="Back to top ↑" data-de="Nach oben ↑">Back to top ↑</a></p>
-</footer>
+  <p><a href="#top" data-en="Back to top" data-de="Nach oben">Back to top</a></p>
+</div></footer>
 
-<script src="visualization.js"></script>
 <script src="script.js"></script>
 <script src="i18n.js"></script>
 </body>

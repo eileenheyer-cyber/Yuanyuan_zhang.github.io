@@ -4,225 +4,197 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statistics – Yuanyuan Zhang</title>
-  <meta name="description" content="Statistics is fantastic.">
+  <meta name="description" content="43 articles on statistics and machine learning in plain words, by Yuanyuan Zhang.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261117a">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261227a">
 </head>
-<body class="stats-page">
+<body class="page stats-page">
 
-<header class="site-header">
-  <a class="brand" href="index.html#top">Yuanyuan Zhang</a>
-  <div class="header-right">
-    <nav aria-label="Hauptnavigation">
-      <a href="index.html#projekte" data-en="Projects" data-de="Projekte">Projects</a>
-      <a href="statistics.html">Statistics &amp; ML</a>
-      <a href="index.html#data-storytelling">Data Storytelling</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#ueber-mich" data-en="About me" data-de="Über mich">About me</a>
-      <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
-    </nav>
-    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
-  </div>
-</header>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Yuanyuan Zhang</a>
+  <nav aria-label="Main">
+    <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
+    <a href="statistics.html" data-en="Articles" data-de="Artikel" aria-current="page">Articles</a>
+    <a href="data-storytelling.html">Storytelling</a>
+    <a href="index.html#ueber-mich" data-en="About" data-de="Über mich">About</a>
+    <a href="index.html#kontakt" data-en="Contact" data-de="Kontakt">Contact</a>
+  </nav>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Auf Deutsch umschalten"><span class="lang-opt">DE</span><span class="lang-sep">/</span><span class="lang-opt is-active">EN</span></button>
+</div></header>
 
 <main id="top">
 
-  <section class="knowledge knowledge-page">
-    <a class="cs-back" href="index.html#statistics">← Home</a>
-    <p class="overline">Knowledge</p>
-    <h1 class="section-title">Nerding Out on Data.</h1>
-    <p class="section-intro">Statistics, machine learning, and everything in between.<br>A collection of visual explorations into the fascinating logic behind data.</p>
-
-    <div class="stairs" id="stairs">
+<section class="wrap">
+  <div class="page-head"><h1>Nerding out on data</h1><p>43 articles on statistics and machine learning, from descriptive statistics to boosted trees. Pick a step to jump in.</p></div>
+<div class="stairs" id="stairs">
       <canvas aria-hidden="true"></canvas>
-      <a class="stair" href="#data-fundamentals" style="--i:0"><span class="stair-no">01</span><span class="stair-name">Foundations</span><span class="stair-meta">4 posts</span></a>
-      <a class="stair" href="#probability" style="--i:1"><span class="stair-no">02</span><span class="stair-name">Probability &amp; sampling</span><span class="stair-meta">9 posts</span></a>
-      <a class="stair" href="#inference" style="--i:2"><span class="stair-no">03</span><span class="stair-name">Inference</span><span class="stair-meta">7 posts</span></a>
-      <a class="stair" href="#regression" style="--i:3"><span class="stair-no">04</span><span class="stair-name">Modelling</span><span class="stair-meta">7 posts</span></a>
-      <a class="stair" href="#model-fundamentals" style="--i:4"><span class="stair-no">05</span><span class="stair-name">Machine learning basics</span><span class="stair-meta">4 posts</span></a>
-      <a class="stair" href="#classification" style="--i:5"><span class="stair-no">06</span><span class="stair-name">Machine learning in practice</span><span class="stair-meta">10 posts</span></a>
+      <a class="stair" href="#data-fundamentals" style="--i:0"><span class="stair-name">Foundations</span><span class="stair-meta">4 articles</span></a>
+      <a class="stair" href="#probability" style="--i:1"><span class="stair-name">Probability &amp; sampling</span><span class="stair-meta">9 articles</span></a>
+      <a class="stair" href="#inference" style="--i:2"><span class="stair-name">Inference</span><span class="stair-meta">7 articles</span></a>
+      <a class="stair" href="#regression" style="--i:3"><span class="stair-name">Modelling</span><span class="stair-meta">7 articles</span></a>
+      <a class="stair" href="#model-fundamentals" style="--i:4"><span class="stair-name">Machine learning basics</span><span class="stair-meta">5 articles</span></a>
+      <a class="stair" href="#classification" style="--i:5"><span class="stair-name">Machine learning in practice</span><span class="stair-meta">11 articles</span></a>
     </div>
-    <p class="stairs-caption">Six steps from the basics to machine learning. Hover a step to call the dots, click to jump in.</p>
-
-    <div class="track-head" id="statistics"><p class="overline">Track 1</p><h2>Statistics</h2><p>Describe data, reason about uncertainty, and test whether a difference is real.</p></div>
+    
+    <div class="topic-head" id="statistics"><h2>Statistics</h2><p>Describe data, reason about uncertainty, and test whether a difference is real.</p></div>
 
     <section class="series" id="data-fundamentals">
       <div class="series-info">
-        <p class="series-no">§01</p>
-        <h2 class="series-title">Data fundamentals</h2>
+        <h3 class="series-title">Data fundamentals</h3>
         <p class="series-desc">The basics of working with data: summarise a dataset, explore it, and structure a project from question to decision.</p>
-        <p class="series-count">4 posts</p>
         <div class="series-cover"><img src="images/descriptive-statistics-cover.webp?v=20261012" alt="Descriptive Statistics: measures of central tendency, dispersion and position" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="descriptive-statistics.html" data-cover="images/descriptive-statistics-cover.webp?v=20261012" data-alt="Descriptive Statistics: measures of central tendency, dispersion and position"><span class="sl-no">01</span><span class="sl-title">Descriptive statistics</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="iqr.html" data-cover="images/iqr-cover.webp" data-alt="IQR: a box plot showing the middle 50% of the data"><span class="sl-no">02</span><span class="sl-title">IQR</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="pace-framework.html" data-cover="images/pace-framework-cover.webp?v=20261012" data-alt="The PACE Framework: how to structure a data project that leads to reliable decisions, with the four stages Plan, Analyze, Construct and Execute"><span class="sl-no">03</span><span class="sl-title">From Question to Decision: the PACE Framework</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="datenviz-eda.html" data-cover="images/eda-cover.webp" data-alt="Exploratory Data Analysis: distributions, group comparisons, relationships and outliers, with Python, pandas, NumPy and Matplotlib"><span class="sl-no">04</span><span class="sl-title">Exploratory Data Analysis</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="descriptive-statistics.html" data-cover="images/descriptive-statistics-cover.webp?v=20261012" data-alt="Descriptive Statistics: measures of central tendency, dispersion and position"><span class="sl-title">Descriptive statistics</span></a></li>
+        <li><a href="iqr.html" data-cover="images/iqr-cover.webp" data-alt="IQR: a box plot showing the middle 50% of the data"><span class="sl-title">IQR</span></a></li>
+        <li><a href="pace-framework.html" data-cover="images/pace-framework-cover.webp?v=20261012" data-alt="The PACE Framework: how to structure a data project that leads to reliable decisions, with the four stages Plan, Analyze, Construct and Execute"><span class="sl-title">From Question to Decision: the PACE Framework</span></a></li>
+        <li><a href="datenviz-eda.html" data-cover="images/eda-cover.webp" data-alt="Exploratory Data Analysis: distributions, group comparisons, relationships and outliers, with Python, pandas, NumPy and Matplotlib"><span class="sl-title">Exploratory Data Analysis</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="probability">
       <div class="series-info">
-        <p class="series-no">§02</p>
-        <h2 class="series-title">Probability</h2>
+        <h3 class="series-title">Probability</h3>
         <p class="series-desc">From single events to distributions: the language of uncertainty.</p>
-        <p class="series-count">7 posts</p>
         <div class="series-cover"><img src="images/probability-basics-cover.webp" alt="Probability Basics: how likely is an event? A tumbling die in bold geometric shapes" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="probability-basics.html" data-cover="images/probability-basics-cover.webp" data-alt="Probability Basics: how likely is an event? A tumbling die in bold geometric shapes"><span class="sl-no">01</span><span class="sl-title">Probability Basics</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="conditional-probability.html" data-cover="images/conditional-probability-cover.webp" data-alt="Conditional Probability and Independence: two overlapping circles A and B"><span class="sl-no">02</span><span class="sl-title">Conditional Probability &amp; Independence</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="bayes-theorem.html" data-cover="images/bayes-theorem-cover.webp" data-alt="Bayes’ Theorem: a blue head for the prior, a yellow cone of evidence and a red head for the posterior"><span class="sl-no">03</span><span class="sl-title">Bayes’ Theorem</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="random-variables-distributions.html" data-cover="images/random-variables-distributions-cover.webp" data-alt="Probability Distributions: three overlapping bell curves in red, blue and yellow"><span class="sl-no">04</span><span class="sl-title">Random Variables &amp; Probability Distributions</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="discrete-distributions.html" data-cover="images/discrete-distributions-cover.webp" data-alt="Four Common Discrete Distributions: uniform, Bernoulli, binomial and Poisson"><span class="sl-no">05</span><span class="sl-title">Four Common Discrete Distributions</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="normal-distribution.html" data-cover="images/normal-distribution-cover.webp?v=20261008c" data-alt="Normal Distribution: a bell curve with the areas within 1, 2 and 3 standard deviations marked as 68%, 95% and 99.7%"><span class="sl-no">06</span><span class="sl-title">Normal Distribution</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="common-continuous-distributions.html" data-cover="images/common-continuous-distributions-cover.webp?v=1" data-alt="Common Continuous Distributions: a flat uniform block, a bell curve, an exponential decay and skewed curves in red, yellow, blue and black"><span class="sl-no">07</span><span class="sl-title">Common Continuous Distributions</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="probability-basics.html" data-cover="images/probability-basics-cover.webp" data-alt="Probability Basics: how likely is an event? A tumbling die in bold geometric shapes"><span class="sl-title">Probability Basics</span></a></li>
+        <li><a href="conditional-probability.html" data-cover="images/conditional-probability-cover.webp" data-alt="Conditional Probability and Independence: two overlapping circles A and B"><span class="sl-title">Conditional Probability &amp; Independence</span></a></li>
+        <li><a href="bayes-theorem.html" data-cover="images/bayes-theorem-cover.webp" data-alt="Bayes’ Theorem: a blue head for the prior, a yellow cone of evidence and a red head for the posterior"><span class="sl-title">Bayes’ Theorem</span></a></li>
+        <li><a href="random-variables-distributions.html" data-cover="images/random-variables-distributions-cover.webp" data-alt="Probability Distributions: three overlapping bell curves in red, blue and yellow"><span class="sl-title">Random Variables &amp; Probability Distributions</span></a></li>
+        <li><a href="discrete-distributions.html" data-cover="images/discrete-distributions-cover.webp" data-alt="Four Common Discrete Distributions: uniform, Bernoulli, binomial and Poisson"><span class="sl-title">Four Common Discrete Distributions</span></a></li>
+        <li><a href="normal-distribution.html" data-cover="images/normal-distribution-cover.webp?v=20261008c" data-alt="Normal Distribution: a bell curve with the areas within 1, 2 and 3 standard deviations marked as 68%, 95% and 99.7%"><span class="sl-title">Normal Distribution</span></a></li>
+        <li><a href="common-continuous-distributions.html" data-cover="images/common-continuous-distributions-cover.webp?v=1" data-alt="Common Continuous Distributions: a flat uniform block, a bell curve, an exponential decay and skewed curves in red, yellow, blue and black"><span class="sl-title">Common Continuous Distributions</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="sampling">
       <div class="series-info">
-        <p class="series-no">§03</p>
-        <h2 class="series-title">Sampling</h2>
+        <h3 class="series-title">Sampling</h3>
         <p class="series-desc">How to choose the data you analyze, and how to avoid bias.</p>
-        <p class="series-count">2 posts</p>
         <div class="series-cover"><img src="images/sampling-methods-cover.webp?v=2" alt="Sampling: a population of colored shapes in a circle and a small sample picked from it" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="sampling-methods.html" data-cover="images/sampling-methods-cover.webp?v=2" data-alt="Sampling: a population of colored shapes in a circle and a small sample picked from it"><span class="sl-no">01</span><span class="sl-title">Sampling Methods</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="central-limit-theorem.html" data-cover="images/central-limit-theorem-cover.webp" data-alt="Central Limit Theorem: a population, repeated samples, and a bell-shaped distribution of sample means"><span class="sl-no">02</span><span class="sl-title">Central Limit Theorem</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="sampling-methods.html" data-cover="images/sampling-methods-cover.webp?v=2" data-alt="Sampling: a population of colored shapes in a circle and a small sample picked from it"><span class="sl-title">Sampling Methods</span></a></li>
+        <li><a href="central-limit-theorem.html" data-cover="images/central-limit-theorem-cover.webp" data-alt="Central Limit Theorem: a population, repeated samples, and a bell-shaped distribution of sample means"><span class="sl-title">Central Limit Theorem</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="inference">
       <div class="series-info">
-        <p class="series-no">§04</p>
-        <h2 class="series-title">Inference &amp; experiments</h2>
+        <h3 class="series-title">Inference &amp; experiments</h3>
         <p class="series-desc">Test whether a change really made a difference.</p>
-        <p class="series-count">7 posts</p>
         <div class="series-cover"><img src="images/hypothesis-testing-cover.webp" alt="Hypothesis testing: null and alternative hypothesis boxes above a bell curve with red rejection regions in both tails" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="hypothesis-testing.html" data-cover="images/hypothesis-testing-cover.webp" data-alt="Hypothesis testing: null and alternative hypothesis boxes above a bell curve with red rejection regions in both tails"><span class="sl-no">01</span><span class="sl-title">Hypothesis Testing</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="confidence-intervals.html" data-cover="images/confidence-intervals-cover.webp?v=2" data-alt="Confidence intervals: sample estimates with error bars around a true value, most of them crossing it"><span class="sl-no">02</span><span class="sl-title">Confidence Intervals</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="t-test-vs-z-test.html" data-cover="images/t-test-vs-z-test-cover.webp" data-alt="T-Test vs. Z-Test: a standard normal curve in red and a wider t-distribution in blue"><span class="sl-no">03</span><span class="sl-title">T-Test vs. Z-Test</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="t-test.html" data-cover="images/t-test-cover.webp" data-alt="T-Test: Is the difference real? Two box plots in blue and yellow next to a t-distribution with red rejection regions at the critical values, surrounded by geometric shapes"><span class="sl-no">04</span><span class="sl-title">The t-Test</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="chi-squared-test.html" data-cover="images/chi-squared-test-cover.webp" data-alt="Chi-Squared Test: observed and expected value tables next to a chi-squared curve with the rejection region in red, surrounded by blue, red and yellow geometric shapes"><span class="sl-no">05</span><span class="sl-title">Chi-Squared Test</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="anova.html" data-cover="images/anova-cover.webp" data-alt="ANOVA: comparing multiple group means. Dot plots of email, social and search orders with their group means, the overall mean and the between-group and within-group variation, next to blue, yellow, red and black geometric shapes"><span class="sl-no">06</span><span class="sl-title">ANOVA</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="ab-testing.html" data-cover="images/ab-testing-cover.webp" data-alt="A/B testing: users randomly split into a control group and a treatment group"><span class="sl-no">07</span><span class="sl-title">A/B Testing</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="hypothesis-testing.html" data-cover="images/hypothesis-testing-cover.webp" data-alt="Hypothesis testing: null and alternative hypothesis boxes above a bell curve with red rejection regions in both tails"><span class="sl-title">Hypothesis Testing</span></a></li>
+        <li><a href="confidence-intervals.html" data-cover="images/confidence-intervals-cover.webp?v=2" data-alt="Confidence intervals: sample estimates with error bars around a true value, most of them crossing it"><span class="sl-title">Confidence Intervals</span></a></li>
+        <li><a href="t-test-vs-z-test.html" data-cover="images/t-test-vs-z-test-cover.webp" data-alt="T-Test vs. Z-Test: a standard normal curve in red and a wider t-distribution in blue"><span class="sl-title">T-Test vs. Z-Test</span></a></li>
+        <li><a href="t-test.html" data-cover="images/t-test-cover.webp" data-alt="T-Test: Is the difference real? Two box plots in blue and yellow next to a t-distribution with red rejection regions at the critical values, surrounded by geometric shapes"><span class="sl-title">The t-Test</span></a></li>
+        <li><a href="chi-squared-test.html" data-cover="images/chi-squared-test-cover.webp" data-alt="Chi-Squared Test: observed and expected value tables next to a chi-squared curve with the rejection region in red, surrounded by blue, red and yellow geometric shapes"><span class="sl-title">Chi-Squared Test</span></a></li>
+        <li><a href="anova.html" data-cover="images/anova-cover.webp" data-alt="ANOVA: comparing multiple group means. Dot plots of email, social and search orders with their group means, the overall mean and the between-group and within-group variation, next to blue, yellow, red and black geometric shapes"><span class="sl-title">ANOVA</span></a></li>
+        <li><a href="ab-testing.html" data-cover="images/ab-testing-cover.webp" data-alt="A/B testing: users randomly split into a control group and a treatment group"><span class="sl-title">A/B Testing</span></a></li>
       </ol>
     </section>
 
-    <div class="track-head" id="modelling"><p class="overline">Track 2</p><h2>Modelling</h2><p>Build models that explain and predict an outcome, and keep their complexity in check.</p></div>
+    <div class="topic-head" id="modelling"><h2>Modelling</h2><p>Build models that explain and predict an outcome, and keep their complexity in check.</p></div>
 
     <section class="series" id="regression">
       <div class="series-info">
-        <p class="series-no">§05</p>
-        <h2 class="series-title">Regression analysis</h2>
+        <h3 class="series-title">Regression analysis</h3>
         <p class="series-desc">Model how a numeric outcome depends on other variables: fit a line, check its assumptions, and evaluate the fit.</p>
-        <p class="series-count">5 posts</p>
         <div class="series-cover"><img src="images/simple-linear-regression-cover.webp?v=2" alt="Simple Linear Regression: bold title next to a scatter plot of blue and red points with a fitted line, surrounded by yellow, blue and red geometric shapes" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="simple-linear-regression.html" data-cover="images/simple-linear-regression-cover.webp?v=2" data-alt="Simple Linear Regression: bold title next to a scatter plot of blue and red points with a fitted line, surrounded by yellow, blue and red geometric shapes"><span class="sl-no">01</span><span class="sl-title">Simple Linear Regression</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="least-squares.html" data-cover="images/ols-cover.webp?v=2" data-alt="Ordinary Least Squares: bold title next to a scatter plot with a red fitted line, dashed residuals and a squared-residual box, surrounded by yellow, red, blue and black geometric shapes"><span class="sl-no">02</span><span class="sl-title">OLS: Finding the Best-Fit Line</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="multiple-linear-regression.html" data-cover="images/multiple-linear-regression-cover.webp" data-alt="Multiple Linear Regression: bold title next to three predictors X1, X2 and X3 feeding a fitted plane with data points above and below it, surrounded by blue, red, yellow and black geometric shapes"><span class="sl-no">03</span><span class="sl-title">Multiple Linear Regression</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="regression-assumptions.html" data-cover="images/regression-assumptions-cover.webp?v=2" data-alt="Regression Assumptions: four small charts labelled Linearity, Independence, Normality and Homoscedasticity next to a bold title, with yellow, red, blue and black geometric shapes"><span class="sl-no">04</span><span class="sl-title">The Four Assumptions of Simple Linear Regression</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="regression-evaluation.html" data-cover="images/evaluating-regression-cover.webp" data-alt="Evaluating and interpreting a regression model: a blue circle with a fitted line for model fit, a red rectangle with a confidence band for uncertainty and a yellow triangle showing extrapolation beyond the observed data range"><span class="sl-no">05</span><span class="sl-title">Evaluating and Interpreting a Regression Model</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="simple-linear-regression.html" data-cover="images/simple-linear-regression-cover.webp?v=2" data-alt="Simple Linear Regression: bold title next to a scatter plot of blue and red points with a fitted line, surrounded by yellow, blue and red geometric shapes"><span class="sl-title">Simple Linear Regression</span></a></li>
+        <li><a href="least-squares.html" data-cover="images/ols-cover.webp?v=2" data-alt="Ordinary Least Squares: bold title next to a scatter plot with a red fitted line, dashed residuals and a squared-residual box, surrounded by yellow, red, blue and black geometric shapes"><span class="sl-title">OLS: Finding the Best-Fit Line</span></a></li>
+        <li><a href="multiple-linear-regression.html" data-cover="images/multiple-linear-regression-cover.webp" data-alt="Multiple Linear Regression: bold title next to three predictors X1, X2 and X3 feeding a fitted plane with data points above and below it, surrounded by blue, red, yellow and black geometric shapes"><span class="sl-title">Multiple Linear Regression</span></a></li>
+        <li><a href="regression-assumptions.html" data-cover="images/regression-assumptions-cover.webp?v=2" data-alt="Regression Assumptions: four small charts labelled Linearity, Independence, Normality and Homoscedasticity next to a bold title, with yellow, red, blue and black geometric shapes"><span class="sl-title">The Four Assumptions of Simple Linear Regression</span></a></li>
+        <li><a href="regression-evaluation.html" data-cover="images/evaluating-regression-cover.webp" data-alt="Evaluating and interpreting a regression model: a blue circle with a fitted line for model fit, a red rectangle with a confidence band for uncertainty and a yellow triangle showing extrapolation beyond the observed data range"><span class="sl-title">Evaluating and Interpreting a Regression Model</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="glm">
       <div class="series-info">
-        <p class="series-no">§06</p>
-        <h2 class="series-title">Generalized linear models</h2>
+        <h3 class="series-title">Generalized linear models</h3>
         <p class="series-desc">Extend regression to outcomes that are not a plain number: yes or no, counts, rates.</p>
-        <p class="series-count">2 posts</p>
         <div class="series-cover"><img src="images/glm-cover.webp" alt="Generalized Linear Models: a blue circle with a regression line, a red rectangle with an S-shaped logistic curve and a yellow triangle with rising bars" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="glm.html" data-cover="images/glm-cover.webp" data-alt="Generalized Linear Models: a blue circle with a regression line, a red rectangle with an S-shaped logistic curve and a yellow triangle with rising bars"><span class="sl-no">01</span><span class="sl-title">Generalized Linear Models</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="logistic-regression.html" data-cover="images/logistic-regression-cover.webp?v=2" data-alt="Logistic Regression: bold title and the subtitle Modeling Probabilities for Binary Outcomes above an S-shaped probability curve with blue points near 0, red points near 1 and a dashed decision boundary, between a yellow circle, black and red rectangles and a large blue circle"><span class="sl-no">02</span><span class="sl-title">Logistic Regression</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="glm.html" data-cover="images/glm-cover.webp" data-alt="Generalized Linear Models: a blue circle with a regression line, a red rectangle with an S-shaped logistic curve and a yellow triangle with rising bars"><span class="sl-title">Generalized Linear Models</span></a></li>
+        <li><a href="logistic-regression.html" data-cover="images/logistic-regression-cover.webp?v=2" data-alt="Logistic Regression: bold title and the subtitle Modeling Probabilities for Binary Outcomes above an S-shaped probability curve with blue points near 0, red points near 1 and a dashed decision boundary, between a yellow circle, black and red rectangles and a large blue circle"><span class="sl-title">Logistic Regression</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="model-fundamentals">
       <div class="series-info">
-        <p class="series-no">§07</p>
-        <h2 class="series-title">Model fundamentals</h2>
+        <h3 class="series-title">Model fundamentals</h3>
         <p class="series-desc">What every model needs: well-built features, and the right level of complexity.</p>
-        <p class="series-count">5 posts</p>
         <div class="series-cover"><img src="images/feature-engineering-cover.webp?v=20261111" alt="Feature Engineering: raw data in a table, turned into features, leading to a better model, on a Bauhaus-style background" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="feature-engineering.html" data-cover="images/feature-engineering-cover.webp?v=20261111" data-alt="Feature Engineering: raw data in a table, turned into features, leading to a better model, on a Bauhaus-style background"><span class="sl-no">01</span><span class="sl-title">Feature Engineering</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="one-hot-encoding.html" data-cover="images/one-hot-encoding-cover.webp" data-alt="One-Hot Encoding: a product category column turned into one yes/no column per category"><span class="sl-no">02</span><span class="sl-title">One-Hot Encoding</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="feature-scaling.html" data-cover="images/feature-scaling-cover.webp?v=20261117" data-alt="Feature Scaling: Bauhaus-style cover with bars of different heights turned into bars of equal range, listing the five scaling methods"><span class="sl-no">03</span><span class="sl-title">Feature Scaling</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="overfitting-underfitting.html" data-cover="images/overfitting-underfitting-cover.webp" data-alt="Overfitting and Underfitting: bold title above three scatter plots showing a straight line that is too simple, a smooth curve that fits well and a wiggly curve that is too complex, surrounded by red, yellow, blue and black geometric shapes"><span class="sl-no">04</span><span class="sl-title">Overfitting and Underfitting</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="variable-selection-regularization.html" data-cover="images/variable-selection-regularization-cover.webp?v=2" data-alt="Variable Selection &amp;amp; Regularization: bold title above three stepped blocks that go from all predictors to useful ones to regularized, with Ridge and Lasso coefficient lines shrinking and a validation error curve marking the best penalty, between a red and a blue circle"><span class="sl-no">05</span><span class="sl-title">Variable Selection vs. Regularization: Managing Model Complexity</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="feature-engineering.html" data-cover="images/feature-engineering-cover.webp?v=20261111" data-alt="Feature Engineering: raw data in a table, turned into features, leading to a better model, on a Bauhaus-style background"><span class="sl-title">Feature Engineering</span></a></li>
+        <li><a href="one-hot-encoding.html" data-cover="images/one-hot-encoding-cover.webp" data-alt="One-Hot Encoding: a product category column turned into one yes/no column per category"><span class="sl-title">One-Hot Encoding</span></a></li>
+        <li><a href="feature-scaling.html" data-cover="images/feature-scaling-cover.webp?v=20261117" data-alt="Feature Scaling: Bauhaus-style cover with bars of different heights turned into bars of equal range, listing the five scaling methods"><span class="sl-title">Feature Scaling</span></a></li>
+        <li><a href="overfitting-underfitting.html" data-cover="images/overfitting-underfitting-cover.webp" data-alt="Overfitting and Underfitting: bold title above three scatter plots showing a straight line that is too simple, a smooth curve that fits well and a wiggly curve that is too complex, surrounded by red, yellow, blue and black geometric shapes"><span class="sl-title">Overfitting and Underfitting</span></a></li>
+        <li><a href="variable-selection-regularization.html" data-cover="images/variable-selection-regularization-cover.webp?v=2" data-alt="Variable Selection &amp;amp; Regularization: bold title above three stepped blocks that go from all predictors to useful ones to regularized, with Ridge and Lasso coefficient lines shrinking and a validation error curve marking the best penalty, between a red and a blue circle"><span class="sl-title">Variable Selection vs. Regularization: Managing Model Complexity</span></a></li>
       </ol>
     </section>
 
-    <div class="track-head" id="machine-learning"><p class="overline">Track 3</p><h2>Machine Learning</h2><p>Classify observations and find structure in data without labels.</p></div>
+    <div class="topic-head" id="machine-learning"><h2>Machine Learning</h2><p>Classify observations and find structure in data without labels.</p></div>
 
     <section class="series" id="classification">
       <div class="series-info">
-        <p class="series-no">§08</p>
-        <h2 class="series-title">Classification</h2>
+        <h3 class="series-title">Classification</h3>
         <p class="series-desc">Predict which category an observation belongs to: yes or no, churn or stay, spam or not.</p>
-        <p class="series-count">2 posts</p>
         <div class="series-cover"><img src="images/logistic-regression-metrics-cover.webp" alt="Common Logistic Regression Metrics: bold title with the subtitle Evaluate, Compare, Choose the right model above three small charts: an ROC curve, a confusion matrix with TP, FN, FP and TN cells, and precision and recall curves against the decision threshold, between a yellow circle, a blue circle and red and black rectangles" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="logistic-regression-metrics.html" data-cover="images/logistic-regression-metrics-cover.webp" data-alt="Common Logistic Regression Metrics: bold title with the subtitle Evaluate, Compare, Choose the right model above three small charts: an ROC curve, a confusion matrix with TP, FN, FP and TN cells, and precision and recall curves against the decision threshold, between a yellow circle, a blue circle and red and black rectangles"><span class="sl-no">01</span><span class="sl-title">Common Logistic Regression Metrics</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="naive-bayes-classifier.html" data-cover="images/naive-bayes-classifier-cover.webp" data-alt="Naive Bayes Classifier: bold title with the subtitle A probabilistic approach to classification, an envelope branching into Spam and Not Spam labels, and the formula P(Y|X) = P(X|Y)P(Y) / P(X) in a yellow circle, between blue, red and black geometric shapes"><span class="sl-no">02</span><span class="sl-title">Naive Bayes Classifier</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="logistic-regression-metrics.html" data-cover="images/logistic-regression-metrics-cover.webp" data-alt="Common Logistic Regression Metrics: bold title with the subtitle Evaluate, Compare, Choose the right model above three small charts: an ROC curve, a confusion matrix with TP, FN, FP and TN cells, and precision and recall curves against the decision threshold, between a yellow circle, a blue circle and red and black rectangles"><span class="sl-title">Common Logistic Regression Metrics</span></a></li>
+        <li><a href="naive-bayes-classifier.html" data-cover="images/naive-bayes-classifier-cover.webp" data-alt="Naive Bayes Classifier: bold title with the subtitle A probabilistic approach to classification, an envelope branching into Spam and Not Spam labels, and the formula P(Y|X) = P(X|Y)P(Y) / P(X) in a yellow circle, between blue, red and black geometric shapes"><span class="sl-title">Naive Bayes Classifier</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="tree-based">
       <div class="series-info">
-        <p class="series-no">§09</p>
-        <h2 class="series-title">Tree-based models</h2>
+        <h3 class="series-title">Tree-based models</h3>
         <p class="series-desc">Decision trees, random forests and boosting: one model family for both classification and regression.</p>
-        <p class="series-count">7 posts</p>
         <div class="series-cover"><img src="images/decision-tree-cover.webp" alt="Decision Tree: How Machines Make Decisions. Bold title beside a small tree with a red circle at the top asking Age at most 30, yellow and blue boxes with a second question, and four blue circles as leaves labelled Buy and Not Buy, between a yellow square and a blue circle" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="decision-tree.html" data-cover="images/decision-tree-cover.webp" data-alt="Decision Tree: How Machines Make Decisions. Bold title beside a small tree with a red circle at the top asking Age at most 30, yellow and blue boxes with a second question, and four blue circles as leaves labelled Buy and Not Buy, between a yellow square and a blue circle"><span class="sl-no">01</span><span class="sl-title">Decision Trees</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="random-forest.html" data-cover="images/random-forest-cover.webp" data-alt="Random Forest: Why Many Trees Beat One. Bold title beside one green tree with an arrow pointing to a grid of nine green trees on a yellow square, with a red half circle and a blue rectangle"><span class="sl-no">02</span><span class="sl-title">Random Forest and Bagging</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="boosting.html" data-cover="images/boosting-cover.webp" data-alt="Boosting: bold title with the subtitle Learning from the Mistakes of Previous Trees, three blue trees of growing size added together with plus signs and an equals sign leading to one large red tree, between a yellow square, a red half circle and a blue rectangle"><span class="sl-no">03</span><span class="sl-title">Boosting: AdaBoost, Gradient Boosting and XGBoost</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="adaboost.html" data-cover="images/adaboost-cover.webp" data-alt="AdaBoost: bold title with the subtitle How Models Learn from Their Mistakes, a row of eight equal dots with two red ones, an arrow down to a second row where the two red dots have grown large and the others shrunk, between a yellow square, a blue half circle and a red rectangle"><span class="sl-no">04</span><span class="sl-title">AdaBoost Explained: How Models Learn from Their Mistakes</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="gradient-boosting.html" data-cover="images/gradient-boosting-cover.webp" data-alt="Gradient Boosting: bold title with the subtitle How Each Tree Fixes the Errors Before It, a falling black curve with arrows leading a red dot step by step labeled Start, Tree 1, Tree 2 and Tree 3 down to a blue dot, between a yellow square, a red half circle and a blue rectangle"><span class="sl-no">05</span><span class="sl-title">Gradient Boosting: How Each Tree Fixes the Errors Before It</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="xgboost.html" data-cover="images/xgboost-cover.webp" data-alt="XGBoost: bold title with the subtitle Gradient Boosting That Knows How Far to Step, a U-shaped curve with a red start dot and a dotted arrow jumping to a blue dot at the lowest point, between a blue square, a yellow half circle and a red rectangle"><span class="sl-no">06</span><span class="sl-title">XGBoost: Gradient Boosting That Knows How Far to Step</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="xgboost-vs-lightgbm-vs-catboost.html" data-cover="images/xgboost-vs-lightgbm-vs-catboost-cover.webp" data-alt="XGBoost vs. LightGBM vs. CatBoost: bold title with the subtitle What Is the Difference, three small tree diagrams, a balanced blue one, a lopsided yellow one and a balanced red one, between a yellow square, a blue half circle and a red rectangle"><span class="sl-no">07</span><span class="sl-title">XGBoost vs. LightGBM vs. CatBoost: What Is the Difference?</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="decision-tree.html" data-cover="images/decision-tree-cover.webp" data-alt="Decision Tree: How Machines Make Decisions. Bold title beside a small tree with a red circle at the top asking Age at most 30, yellow and blue boxes with a second question, and four blue circles as leaves labelled Buy and Not Buy, between a yellow square and a blue circle"><span class="sl-title">Decision Trees</span></a></li>
+        <li><a href="random-forest.html" data-cover="images/random-forest-cover.webp" data-alt="Random Forest: Why Many Trees Beat One. Bold title beside one green tree with an arrow pointing to a grid of nine green trees on a yellow square, with a red half circle and a blue rectangle"><span class="sl-title">Random Forest and Bagging</span></a></li>
+        <li><a href="boosting.html" data-cover="images/boosting-cover.webp" data-alt="Boosting: bold title with the subtitle Learning from the Mistakes of Previous Trees, three blue trees of growing size added together with plus signs and an equals sign leading to one large red tree, between a yellow square, a red half circle and a blue rectangle"><span class="sl-title">Boosting: AdaBoost, Gradient Boosting and XGBoost</span></a></li>
+        <li><a href="adaboost.html" data-cover="images/adaboost-cover.webp" data-alt="AdaBoost: bold title with the subtitle How Models Learn from Their Mistakes, a row of eight equal dots with two red ones, an arrow down to a second row where the two red dots have grown large and the others shrunk, between a yellow square, a blue half circle and a red rectangle"><span class="sl-title">AdaBoost Explained: How Models Learn from Their Mistakes</span></a></li>
+        <li><a href="gradient-boosting.html" data-cover="images/gradient-boosting-cover.webp" data-alt="Gradient Boosting: bold title with the subtitle How Each Tree Fixes the Errors Before It, a falling black curve with arrows leading a red dot step by step labeled Start, Tree 1, Tree 2 and Tree 3 down to a blue dot, between a yellow square, a red half circle and a blue rectangle"><span class="sl-title">Gradient Boosting: How Each Tree Fixes the Errors Before It</span></a></li>
+        <li><a href="xgboost.html" data-cover="images/xgboost-cover.webp" data-alt="XGBoost: bold title with the subtitle Gradient Boosting That Knows How Far to Step, a U-shaped curve with a red start dot and a dotted arrow jumping to a blue dot at the lowest point, between a blue square, a yellow half circle and a red rectangle"><span class="sl-title">XGBoost: Gradient Boosting That Knows How Far to Step</span></a></li>
+        <li><a href="xgboost-vs-lightgbm-vs-catboost.html" data-cover="images/xgboost-vs-lightgbm-vs-catboost-cover.webp" data-alt="XGBoost vs. LightGBM vs. CatBoost: bold title with the subtitle What Is the Difference, three small tree diagrams, a balanced blue one, a lopsided yellow one and a balanced red one, between a yellow square, a blue half circle and a red rectangle"><span class="sl-title">XGBoost vs. LightGBM vs. CatBoost: What Is the Difference?</span></a></li>
       </ol>
     </section>
 
     <section class="series" id="unsupervised">
       <div class="series-info">
-        <p class="series-no">§10</p>
-        <h2 class="series-title">Unsupervised learning</h2>
+        <h3 class="series-title">Unsupervised learning</h3>
         <p class="series-desc">Find structure in data without labels: customer segments, similar products, hidden patterns.</p>
-        <p class="series-count">2 posts</p>
         <div class="series-cover"><img src="images/k-means-cover.webp" alt="K-Means Clustering: bold title with the subtitle Grouping Data into K Clusters next to red, blue and yellow dot clusters with black plus-shaped centroids, separated by dashed lines, with a large red circle, a blue square and a yellow semicircle" loading="lazy"></div>
       </div>
       <ol class="series-list">
-        <li><a href="k-means.html" data-cover="images/k-means-cover.webp" data-alt="K-Means Clustering: bold title with the subtitle Grouping Data into K Clusters next to red, blue and yellow dot clusters with black plus-shaped centroids, separated by dashed lines, with a large red circle, a blue square and a yellow semicircle"><span class="sl-no">01</span><span class="sl-title">K-Means Clustering</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="when-kmeans-fails.html" data-cover="images/when-kmeans-fails-cover.webp" data-alt="When K-Means Fails: bold title with the subtitle GMM, DBSCAN, HDBSCAN and Agglomerative Clustering Explained next to blue, yellow and red squares showing moon-shaped, ring-shaped and round dot clusters, with a magnifying glass over three clusters"><span class="sl-no">02</span><span class="sl-title">When K-Means Fails</span><span class="sl-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="k-means.html" data-cover="images/k-means-cover.webp" data-alt="K-Means Clustering: bold title with the subtitle Grouping Data into K Clusters next to red, blue and yellow dot clusters with black plus-shaped centroids, separated by dashed lines, with a large red circle, a blue square and a yellow semicircle"><span class="sl-title">K-Means Clustering</span></a></li>
+        <li><a href="when-kmeans-fails.html" data-cover="images/when-kmeans-fails-cover.webp" data-alt="When K-Means Fails: bold title with the subtitle GMM, DBSCAN, HDBSCAN and Agglomerative Clustering Explained next to blue, yellow and red squares showing moon-shaped, ring-shaped and round dot clusters, with a magnifying glass over three clusters"><span class="sl-title">When K-Means Fails</span></a></li>
       </ol>
     </section>
 
-  </section>
+</section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer"><div class="wrap">
   <p>© <span id="year">2026</span> Yuanyuan Zhang</p>
-  <p><a href="#top">Back to top ↑</a></p>
-</footer>
+  <p><a href="#top" data-en="Back to top" data-de="Nach oben">Back to top</a></p>
+</div></footer>
 
 <script>
 /* Learning staircase: dots live on the steps and react to the visitor */
@@ -233,8 +205,8 @@
   var N = stairs.length, DOTS = 90, R = 4.6, G = 0.35;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cs = getComputedStyle(document.body);
-  var MINT = cs.getPropertyValue('--mint').trim() || '#86efac';
-  var TEAL = cs.getPropertyValue('--accent').trim() || '#2dd4bf';
+  var MINT = cs.getPropertyValue('--ink').trim() || '#14171a';
+  var TEAL = cs.getPropertyValue('--accent').trim() || '#c2330f';
   var W = 0, H = 0, sw = 0, tops = [], dpr = 1, dots = [], hovered = -1, mouse = null, running = false, visible = true;
 
   function measure() {
