@@ -214,3 +214,8 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; text-
 .plain { border-top: 2px solid var(--ink); }
 @media (max-width: 900px) { .part { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .facts, .flow li { grid-template-columns: minmax(0, 1fr); } }
+
+/* The decision each project leads to */
+.answer .text .decide { margin-top: 26px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 1.2rem; line-height: 1.45; }
+.decide b { display: block; color: var(--accent); }
+.answer .text .tools { color: var(--muted); font-size: 1rem; }
