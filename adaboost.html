@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AdaBoost Explained: How Models Learn from Their Mistakes – Yuanyuan Zhang</title>
   <meta name="description" content="AdaBoost explained step by step with ten customers: stumps, weighted error, alpha, exponential weight updates, weighted voting and Python code.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="fonts/fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261227e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does AdaBoost only work with stumps?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any model that can work with sample weights can be used, for example a decision tree with two or three levels. Stumps are the default because they are fast and hard to overfit."}}, {"@type": "Question", "name": "Is AdaBoost better than gradient boosting?", "acceptedAnswer": {"@type": "Answer", "text": "Not in general. On our customer table AdaBoost reaches 78.3% accuracy and an AUC of 0.837, gradient boosting 79.4% and 0.865. Gradient boosting is more flexible and is what libraries such as XGBoost build on, while AdaBoost is the simplest way to see boosting at work."}}]}</script>
 </head>
