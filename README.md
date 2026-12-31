@@ -25,7 +25,7 @@ Code to read: [Lula's agent loop](https://github.com/eileenheyer-cyber/lula-shop
 - [NordHome Retail Analytics](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/nordhome-retail.html): why did revenue fall? (PostgreSQL, Python, Power BI)
 - [AlpenTech Controlling](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/alpentech-controlling.html): sales hit the plan, profit did not. (Power BI, DAX)
 - [Star Schema or Data Vault](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/star-schema-vs-data-vault.html): the same analysis, modeled twice
-- [Articles](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/statistics.html) on statistics and machine learning, in plain words
+- [Blog articles](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/statistics.html) on statistics and machine learning, in plain words
 
 NordHome and AlpenTech are practice projects with fictional companies.
 
@@ -39,4 +39,6 @@ This is the source of the website: plain HTML, CSS and JavaScript, published wit
 | `lula/` | Lula case study |
 | `pennydrop/` | Pennydrop website and demo |
 | `handinready.html` | HandInReady page |
-| Other `.html` files | Smaller projects and articles |
+| `nordhome-retail.html`, `alpentech-controlling.html`, `star-schema-vs-data-vault.html` | Smaller projects |
+| `statistics.html` | Overview of all blog articles |
+| Other `.html` files | Mostly blog articles about statistics and machine learning |
