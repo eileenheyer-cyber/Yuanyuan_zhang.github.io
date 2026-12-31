@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HandInReady, a Mac app for university assignments</title><meta name="description" content="HandInReady turns an assignment into clear tasks and compares quotes with their sources. A Mac app by Yuanyuan Zhang where AI may suggest, but not decide."><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="home.css?v=20261231e">
+<style>
+.ph{padding-top:34px;padding-bottom:0}.ph h1{font-size:clamp(36px,5vw,64px);max-width:15em}.ph .kind mark{background:#ffe58a;color:var(--ink);padding:2px 9px;border-radius:5px;font-weight:600;margin-right:4px}.ph p.in{font-size:20px;max-width:34em;margin:22px 0 0}.pt{background:linear-gradient(#eef2f8 72%,#fff 72%)}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px #22348f2b}.ph .shot{margin-top:44px}.cap{font-size:16px;color:var(--mut);margin:14px 0 0}
+h3{font-size:22px;line-height:1.3;font-weight:500}.two li,.made dd{margin:4px 0 0;color:#3f424e}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:44px}.does{padding-top:76px}.does h2{font-size:clamp(30px,3.2vw,42px)}.rule h2{font-size:clamp(38px,5vw,64px);max-width:14em}.facts h2{font-size:28px}.facts{padding-top:72px;padding-bottom:72px}.scenes article>p{margin:16px 0 0;color:#3f424e}.scenes article>p b{display:block;color:var(--ink);font-weight:600}.ask-q{font:400 27px/1.15 var(--se);letter-spacing:-.02em;margin-bottom:16px}@media(min-width:901px){.scenes article{display:grid;grid-template-rows:subgrid;grid-row:span 3}}#pause{margin-top:22px;border:0;background:none;padding:6px 0;font:400 16px/1.4 "Familjen Grotesk",system-ui,sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:4px;cursor:pointer}#pause:hover{color:var(--ink)}
+.scene{background:#eef2f8;border-radius:18px;padding:18px;height:376px;font-size:15px;line-height:1.4;overflow:hidden}.scene p{margin:0}.lab{font-size:14px;color:var(--mut);margin-bottom:6px!important}
+.sheet,.cmp,.doc,.sug,.todo li{background:#fff;border-radius:10px;padding:10px 12px}.sheet{line-height:1.6;margin-bottom:14px!important}
+.hl{border-radius:4px;padding:1px 0;background:linear-gradient(#ffe58a,#ffe58a) 0/0 100% no-repeat;transition:background-size .45s}.hl.in{background-size:100% 100%}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:6px}.todo li{padding:7px 12px 7px 36px;position:relative;font-weight:500}.todo li:before{content:"";position:absolute;left:12px;top:10px;width:13px;height:13px;border:1.5px solid #8a8f9f;border-radius:3px}.todo small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.todo [data-s],.sug,.new,.res{opacity:0;transition:opacity .35s,transform .35s}.todo li[data-s]{transform:translateY(-8px)}.todo .in.in,.sug.in,.new.in,.res.in{opacity:1;transform:none}
+.bar{display:flex;gap:14px;align-items:center;margin-bottom:12px!important}.bar b{margin-right:auto;font-weight:600}.ask{background:#ffe58a;border-radius:7px;padding:5px 11px;font-weight:600;transition:box-shadow .3s}.ask.now{box-shadow:0 0 0 4px #fff,0 0 0 7px #e8b400}
+.sug{border:1.5px solid #1b6ec2}.sug small{display:block;font-size:14px;color:#1b6ec2;font-weight:600;margin-bottom:2px}.sug p{display:flex;gap:8px;margin-top:10px}.yes,.no{border:1.5px solid #c4c9dc;border-radius:7px;padding:4px 12px;font-weight:500}.yes{background:#1b6ec2;border-color:#1b6ec2;color:#fff;transition:box-shadow .3s}.yes.now{box-shadow:0 0 0 3px #fff,0 0 0 6px #1b6ec2}
+.doc{margin-top:12px}.doc b{display:block;font-weight:600;margin-bottom:3px}.new{background:#dcebfa;border-radius:4px}
+.cmp{font-size:16px;line-height:1.65;margin-bottom:14px!important}.cmp span{border-radius:4px;padding:1px 2px;transition:background .15s}.cmp .now{background:#cfe0fb}.cmp .bad.in{background:#fbdcd6;color:#a82a17;text-decoration:line-through}.cmp .good.in{background:#ffe58a}.res{background:#fff;border-left:4px solid #c2331f;border-radius:10px;padding:10px 12px}.res b{display:block;font-weight:600}
+@media(max-width:1180px){.scene{height:430px}}@media(max-width:900px){.scene{height:auto;min-height:0;padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.scene *{transition:none!important}}
+.rule{background:#eef2f8}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}.two>div{background:#fff;border-radius:18px;padding:28px 30px}.two ul{margin:12px 0 0;padding-left:20px}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 48px;margin:24px 0 0;font-size:16px;line-height:1.5}.made dt{font-weight:600}
+@media(max-width:900px){.ph{padding-top:22px}.ph .shot{margin-top:28px}.two,.made,.scenes{grid-template-columns:minmax(0,1fr);gap:22px}.scenes{gap:48px}.scenes article{max-width:460px}.two>div{padding:22px}}
+.pt .btn{background:none}
+</style><noscript><style>.scene [data-s]{opacity:1!important;transform:none!important}.hl{background-size:100% 100%!important}</style></noscript></head><body>
+<div class="pt"><header class="w"><a class="brand" href="index.html">Yuanyuan Zhang</a><nav aria-label="Main"><a class="lang" href="index.html#projekte">Projects</a><a class="btn" href="index.html#kontakt">Contact</a></nav></header>
+<section class="ph w"><p class="kind"><mark>HandInReady</mark> A Mac app for university assignments</p><h1>From the assignment sheet to a paper you can hand in</h1><p class="in">The app turns an assignment into clear tasks, helps to plan the work and compares quotes with their sources. AI may suggest, but it never decides.</p>
+<img class="shot" src="images/home/hir-app.webp" alt="The app window: the research question and subquestions on the left, the student’s text with one suggestion to accept or reject on the right" width="2480" height="1550"></section></div>
+<main>
+<section class="w" style="padding-top:14px;padding-bottom:0"><p class="cap">The assignment and the sources on this page are made up.</p></section>
+<section class="w does"><h2>Three problems, and how the app solves them</h2><p class="sub">I study alongside my projects and had these problems with my own assignments.</p>
+<div class="scenes">
+<article><h3 class="ask-q">What do they want from me?</h3><div class="scene" data-ms="700" role="img" aria-label="The sentence of an assignment is marked piece by piece, and each piece becomes a task in a list"><div aria-hidden="true">
+<p class="lab">Assignment.pdf</p><p class="sheet"><span class="hl" data-s="1">Describe a repair café</span> and <span class="hl" data-s="3">analyse why people repair things</span>. <span class="hl" data-s="5">Compare two ways to reach new visitors</span> and <span class="hl" data-s="8">recommend one</span>.</p>
+<p class="lab">What you have to do</p><ul class="todo"><li data-s="2">Describe a repair café</li><li data-s="4">Analyse why people repair</li><li data-s="6">Compare two ways<small data-s="7">“Compare” means: use the same criteria for both.</small></li><li data-s="9">Recommend one, with reasons</li></ul></div></div>
+<p><b>The app breaks the task down.</b> Each part becomes one task, with an explanation of words like “compare”.</p></article>
+<article><h3 class="ask-q">Can I use AI and still be the author?</h3><div class="scene" data-ms="1100" role="img" aria-label="The student clicks Ask Claude, gets a suggested sentence and accepts it, and only then it appears in the text"><div aria-hidden="true">
+<p class="bar"><b>Your text</b><span class="ask" data-s="1">Ask Claude</span><span>Export</span></p>
+<div class="sug" data-s="2"><small>Suggestion</small>Most visitors come back “because they enjoyed learning a new skill” (Larsen &amp; Obi, 2021, p. 2).<p><span class="yes" data-s="3">Accept</span><span class="no">Reject</span></p></div>
+<div class="doc"><b>2 Why people repair</b>Saving money seems to be the obvious reason. <span class="new" data-s="4">Most visitors come back “because they enjoyed learning a new skill” (Larsen &amp; Obi, 2021, p. 2).</span></div></div></div>
+<p><b>Claude suggests, the student decides.</b> The Word export then takes font and margins from the guidelines.</p></article>
+<article><h3 class="ask-q">Is this quote really right?</h3><div class="scene" data-ms="330" role="img" aria-label="A quote in the paper and the same sentence in the source are read word by word. The paper says trick, the source says skill"><div aria-hidden="true">
+<p class="lab">In the paper</p><p class="cmp">“<span data-s="1">because</span> <span data-s="2">they</span> <span data-s="3">enjoyed</span> <span data-s="4">learning</span> <span data-s="5">a</span> <span data-s="6">new</span> <span data-s="7" class="bad">trick,</span> <span data-s="8">not</span> <span data-s="9">because</span> <span data-s="10">they</span> <span data-s="11">saved</span> <span data-s="12">money</span>”</p><p class="lab">In the source, page 2</p><p class="cmp src">“<span data-s="1">because</span> <span data-s="2">they</span> <span data-s="3">enjoyed</span> <span data-s="4">learning</span> <span data-s="5">a</span> <span data-s="6">new</span> <span data-s="7" class="good">skill,</span> <span data-s="8">not</span> <span data-s="9">because</span> <span data-s="10">they</span> <span data-s="11">saved</span> <span data-s="12">money</span>”</p>
+<p class="res" data-s="13"><b>1 word is different</b>The paper says “trick”, the source says “skill”.</p></div></div>
+<p><b>The app finds the wrong word.</b> It compares quotes with the source PDFs, without AI.</p></article>
+</div><button id="pause" type="button" hidden>Pause</button></section>
+<section class="rule"><div class="w"><h2>The AI may suggest. It may never decide.</h2><p class="sub">This is the most important rule in the app, and it is built into the code.</p>
+<div class="two"><div><h3>The AI may</h3><ul><li>read the assignment, the sources and the text</li><li>suggest tasks, a plan and changes to the text</li></ul></div><div><h3>The AI may not</h3><ul><li>confirm, edit or delete anything</li><li>check quotes: a plain text comparison does that, so the check can’t make anything up</li></ul></div></div></div></section>
+<section class="w facts"><h2>How it is made</h2>
+<dl class="made"><div><dt>Built with</dt><dd>Python, FastAPI, SQLite and JavaScript, as a Mac app. PDF and Word files are read and written directly.</dd></div><div><dt>Connected to AI</dt><dd>A connector (MCP) for the Claude desktop app, or copy and paste with another AI chat. The app also works without AI.</dd></div><div><dt>Privacy</dt><dd>All files stay on the Mac. Only what the AI reads for a request goes to the AI service.</dd></div><div><dt>Tested</dt><dd>107 automated tests, for example for quotes with a changed word or across two pages.</dd></div><div><dt>My role</dt><dd>I chose the problem, set the rules and tested the app. Claude Code was my coding assistant.</dd></div><div><dt>Status</dt><dd>Early version for the Mac, not public yet. The code is private.</dd></div></dl></section>
+</main>
+<section class="end"><div class="w"><h2>Would you like to see it live?</h2><p class="want">I’m happy to show you the app in a short call.</p><div class="acts"><a class="btn solid" href="index.html#kontakt">Contact me</a><a class="btn" href="index.html#projekte">See my other projects</a></div><p class="copy">© 2026 Yuanyuan Zhang</p></div></section>
+<script>
+// Each scene is complete without this script. It replays the visible scenes one after the other.
+(()=>{const all=[...document.querySelectorAll('.scene')],btn=document.getElementById('pause');
+const show=(s,n)=>s.querySelectorAll('[data-s]').forEach(e=>{const k=+e.dataset.s;e.classList.toggle('in',k<=n);e.classList.toggle('now',k===n)});
+const last=s=>Math.max(...[...s.querySelectorAll('[data-s]')].map(e=>+e.dataset.s));
+all.forEach(s=>show(s,99));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+let on=true;const seen=new Set(),wait=ms=>new Promise(r=>setTimeout(r,ms));btn.hidden=false;
+btn.onclick=()=>{on=!on;btn.textContent=on?'Pause':'Play'};
+const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.6});all.forEach(s=>io.observe(s));
+(async()=>{for(;;){let ran=false;for(const s of all){if(!on||!seen.has(s))continue;ran=true;const n=last(s),ms=+s.dataset.ms;
+for(let i=0;i<=n&&seen.has(s);i++){while(!on)await wait(200);show(s,i);await wait(s.querySelector('.bad.now')?ms*4:ms)}
+show(s,99);await wait(1400)}
+await wait(ran?1500:300)}})()})();
+</script>
+</body></html>
