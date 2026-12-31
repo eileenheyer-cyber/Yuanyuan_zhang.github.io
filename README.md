@@ -6,7 +6,7 @@ I build data platforms and AI applications that solve real business problems, an
 
 I'm looking for a role in AI engineering, data analytics or business analytics, available from January 2027.
 
-![Lula recommends two scented candles under 30 euros](lula/lula.jpg)
+<img src="lula/lula.jpg" width="400" alt="Lula recommends two scented candles under 30 euros">
 
 *Lula, my AI shopping assistant, answers a test question.*
 
