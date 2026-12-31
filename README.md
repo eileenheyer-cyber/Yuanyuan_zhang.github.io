@@ -1,24 +1,42 @@
-# Portfolio – Yuanyuan Zhang
+# Yuanyuan Zhang: Data and AI portfolio
 
-Statische Portfolio-Seite ohne Build-Schritt (HTML, CSS, JS).
+I build data platforms and AI applications that solve real business problems, and I test them in my own online shop, LUANDLA.
 
-## Vor dem Veröffentlichen ersetzen
+**[Open the portfolio](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/)** | [Deutsche Version](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/de.html) | [LinkedIn](https://www.linkedin.com/in/yuanyuan-zhang-876176242/)
 
-Die E-Mail-Adresse ist bereits eingetragen. Suche in `index.html` nach `data-todo` für die restlichen Platzhalter:
+I'm looking for a role in AI engineering, data analytics or business analytics, available from January 2027.
 
-- LinkedIn-Profil
-- GitHub-Profil
-- Link zum NordHome-Repository
+![Lula recommends two scented candles under 30 euros](lula/lula.jpg)
 
-Prüfe außerdem die Zahlen und Formulierungen in den Projekten, ob sie zum aktuellen Stand passen.
+*Lula, my AI shopping assistant, answers a test question.*
 
-## Auf GitHub Pages veröffentlichen
+## Main projects
 
-1. Neues Repository anlegen, z. B. `portfolio` (oder `DEIN-NAME.github.io` für die Hauptadresse).
-2. Die Dateien `index.html`, `style.css` und `script.js` ins Repository legen und pushen.
-3. Im Repository unter **Settings → Pages** als Quelle den Branch `main` und den Ordner `/ (root)` wählen.
-4. Nach ein bis zwei Minuten ist die Seite unter `https://DEIN-NAME.github.io/portfolio/` erreichbar.
+| Project | What it does | Built with |
+|---|---|---|
+| **[Lula](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/lula/)**, AI shopping assistant | Understands what a customer is looking for and suggests products. Prices, stock and shop rules come from code, not from the AI. | Python, FastAPI, OpenAI, WooCommerce, Langfuse |
+| **[Pennydrop](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/pennydrop/)**, data platform with AI agents | Shows what an online shop really earns and suggests what to do next. The demo uses a made-up shop. | Azure, SQL, Python, Data Factory, Terraform, Streamlit |
+| **[HandInReady](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/handinready.html)**, Mac app | Turns a university assignment into clear tasks, compares quotes with their sources and formats the paper. | Python, FastAPI, SQLite, JavaScript |
 
-## Lokal ansehen
+Code to read: [Lula's agent loop](https://github.com/eileenheyer-cyber/lula-shopping-assistant) and the [data platform](https://github.com/eileenheyer-cyber/portfolio-cloud-ecommerce-analytics).
 
-`index.html` im Browser öffnen, oder in VS Code mit der Erweiterung „Live Server“.
+## More to explore
+
+- [NordHome Retail Analytics](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/nordhome-retail.html): why did revenue fall? (PostgreSQL, Python, Power BI)
+- [AlpenTech Controlling](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/alpentech-controlling.html): sales hit the plan, profit did not. (Power BI, DAX)
+- [Star Schema or Data Vault](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/star-schema-vs-data-vault.html): the same analysis, modeled twice
+- [Articles](https://eileenheyer-cyber.github.io/Yuanyuan_zhang.github.io/statistics.html) on statistics and machine learning, in plain words
+
+NordHome and AlpenTech are practice projects with fictional companies.
+
+## About this repository
+
+This is the source of the website: plain HTML, CSS and JavaScript, published with GitHub Pages from the `main` branch.
+
+| Path | Content |
+|---|---|
+| `index.html`, `de.html` | Home page in English and German |
+| `lula/` | Lula case study |
+| `pennydrop/` | Pennydrop website and demo |
+| `handinready.html` | HandInReady page |
+| Other `.html` files | Smaller projects and articles |
