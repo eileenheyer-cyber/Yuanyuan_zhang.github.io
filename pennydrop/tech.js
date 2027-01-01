@@ -4,36 +4,38 @@ const V=[
 {t:'raw.woocommerce_orders',h:'Exactly what the shop sent',p:'Amounts are still text and the email is written the way the customer typed it. If a figure looks wrong later, this is where you check it.',r:[['order_id','1042',''],['status',"'completed'",''],['customer_id','0','0 means guest'],['discount_total',"'2.44'",'text'],['shipping_total',"'0.00'",'text'],['total_tax',"'4.17'",'text'],['total',"'26.10'",'text, with VAT'],['billing_email',"' Anna@Example.com'",'space, capitals']]},
 {t:'staging.woocommerce_orders',h:'Same order, clean types',p:'Text becomes numbers, empty values become NULL and emails get one spelling, so the same customer is not counted twice. Test orders are left out here.',r:[['order_id','1042',''],['status',"'completed'",''],['customer_id','NULL','*guest'],['discount_total','2.44','*number'],['shipping_total','0.00','*number'],['total_tax','4.17','*number'],['total','26.10','*number'],['billing_email',"'anna@example.com'",'*one spelling']]},
 {t:'mart.fact_order_items',h:'Ready to answer questions',p:'The order line now has its cost and margin. The customer is only a number: no name, no email, no address.',r:[['order_id','1042',''],['order_date_key','20261204','→ dim_date'],['customer_key','118','→ dim_customer'],['product_key','501','→ dim_product'],['quantity','1',''],['net_revenue','21.93','*without VAT'],['cogs_net','16.00','*purchase price'],['gross_margin','5.93','*21.93 − 16.00']]},
-{t:'Price agent',h:'A decision, not a table',p:'€5.93 margin looks fine until the parcel and the payment fee are taken off. That is the moment the owner sees that this sale lost money.',r:[['Gross margin','€5.93','from the mart'],['Parcel','−€5.50',''],['Payment fee','−€0.82',''],['Left','−€0.39','!loss'],['Suggested price','€34','*instead of €29']]}];
+{t:'Example calculation',h:'A decision, not a table',p:'€5.93 margin looks fine until the parcel and the payment fee are taken off. So this sale lost money, and the price needs to change.',r:[['Gross margin','€5.93','from the mart'],['Parcel','−€5.50',''],['Payment fee','−€0.82',''],['Left','−€0.39','!loss'],['Suggested price','€34','*instead of €29']]}];
 function step(k){const v=V[k];q('#et').innerHTML=`<p class="mono" style="margin:0 0 8px;color:var(--mut)">${v.t}</p><table>${v.r.map(([a,b,c])=>`<tr><td class="${k<3?'mono':''}">${a}</td><td class="${k<3?'mono':''} ${c[0]=='!'?'red':''}">${b}</td><td class="${c[0]=='*'?'ch':'m'}">${c.replace(/^[*!]/,'')}</td></tr>`).join('')}</table>`;q('#eh').textContent=v.h;q('#ep').textContent=v.p;qa('[data-s]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
 qa('[data-s]').forEach(b=>b.onclick=()=>step(+b.dataset.s));step(0);
 const A=['run_woocommerce','run_ga4','run_gsc','run_dhl','run_costs','run_email','check_raw','load_mart','check_mart'];
 const C=[['raw','empty_table','raw.woocommerce_orders',1284,1],['raw','row_count_drop','raw.woocommerce_orders',0,10],['raw','source_freshness','staging.ga4_daily_traffic',2,3],['mart','order_total','mart.fact_orders',0,.01],['mart','orphan_keys','mart.fact_order_items.product_key',0,0]];
 function run(bad){q('#pp').innerHTML=A.map((n,i)=>`<span class="mono ${bad&&i==6?'e':bad&&i>6?'x':''}">${bad&&i==6?'✕ ':bad&&i>6?'':'✓ '}${n}</span>`).join('<i>→</i>');
 q('#cr').innerHTML=(bad?C.slice(0,3):C).map(([s,n,o,v,t],i)=>{const e=bad&&i==1;if(bad&&i==0)v=745;if(e)v=41.98;return`<tr><td class="mono">${s}</td><td class="mono">${n}</td><td class="mono">${o}</td><td class="n mono">${v}</td><td class="n mono">${t}</td><td class="n"><span class="chip ${e?'':'k'}" ${e?'style="background:#FBE4DF;color:var(--red)"':''}>${e?'error':'ok'}</span></td></tr>`}).join('');
-q('#ce').textContent=bad?'42% of the orders are missing, and the limit is 10%. The run stops before the finished tables are touched, so the dashboards keep the last good state.':'All shown checks passed. The finished tables were replaced in one transaction.';qa('[data-r]').forEach((b,i)=>b.setAttribute('aria-pressed',i==+bad))}
+q('#ce').textContent=bad?'42% of the orders are missing, and the limit is 10%. The run stops before the finished tables are touched, so the dashboards keep the last good state.':'All shown checks passed. The finished tables were replaced in one transaction, then checked again.';qa('[data-r]').forEach((b,i)=>b.setAttribute('aria-pressed',i==+bad))}
 qa('[data-r]').forEach(b=>b.onclick=()=>run(b.dataset.r=='1'));run(true);
 /* Pictures of the real app with a made-up shop */
 const SH=[['overview','Overview: sales grew until December, but December lost money.'],['products','Products: which ones carry the shop, with margin and refunds.'],['marketing','Marketing: from visit to order, and what the ads cost per order.'],['customers','Customers: numbers instead of names, and who came back.']];
-function shot(k){q('#si').src=`img/app-${SH[k][0]}.jpg`;q('#si').alt=SH[k][1];q('#sc').textContent=SH[k][1];qa('[data-p]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+function shot(k){q('#si').src=`img/app-${SH[k][0]}.jpg`;q('#si').alt=SH[k][1];q('#sc').textContent=SH[k][1];q('#sf').href=`img/app-${SH[k][0]}.jpg`;qa('[data-p]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
 qa('[data-p]').forEach(b=>b.onclick=()=>shot(+b.dataset.p));shot(0);
-/* Tool names and results are real output for the made-up shop; the answer is an example text */
+/* Simulated: tool names and result format are the real ones, the shop and the answer are made up */
 const TR=[
 `<small>Question from the owner, with what is on the screen</small><pre>[Screen: Overview, 2026]
 
 Why was so little left in December?</pre>`,
-`<small>The LLM asks for a tool. It cannot write its own SQL.</small><pre>tool:  monthly_trend
+`<small>Simulated tool call. The model cannot write its own SQL.</small><pre>tool:  monthly_trend
 input: {}</pre><br><small>Fixed Python code returns, shortened</small><pre>{"month": "2026-11", "net_sales": 5168.77,
  "gross_margin": 2291.27, "ads": 697.90,
  "contribution": 641.28}
 {"month": "2026-12", "net_sales": 6464.34,
  "gross_margin": 2847.64, "ads": 1788.82,
  "contribution": -102.53}</pre>`,
-`<small>The ads stand out, so it asks for more detail</small><pre>tool:  marketing_summary
+`<small>The ads stand out, so it asks for both months</small><pre>tool:  marketing_summary
+input: {"start_date": "2026-11-01",
+        "end_date":   "2026-11-30"}
 input: {"start_date": "2026-12-01",
-        "end_date":   "2026-12-30"}</pre><br><small>Google Ads, November and December</small><pre>{"cost": 697.90,  "orders": 26, "roas": 2.73}
+        "end_date":   "2026-12-30"}</pre><br><small>Fixed Python code returns Google Ads for November and December</small><pre>{"cost": 697.90,  "orders": 26, "roas": 2.73}
 {"cost": 1788.82, "orders": 27, "roas": 0.99}</pre>`,
-`<small>Example answer</small><div class="say"><p><b>December lost €103, mainly because of Google Ads.</b></p><p>Ad costs rose from €698 to €1,789, but orders from ads only from 26 to 27. Sales and gross margin were higher than in November.</p><p>Next step: check which campaign got the extra budget and lower it before January.</p></div>`];
+`<small>Simulated answer, not written by a live model</small><div class="say"><p><b>December lost €103, mainly because of Google Ads.</b></p><p>Ad costs rose from €698 to €1,789, but orders from ads only from 26 to 27. Sales and gross margin were higher than in November.</p><p>Next step: check which campaign got the extra budget and lower it before January.</p></div>`];
 function tr(k){q('#to').innerHTML=TR[k];qa('[data-t]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
 qa('[data-t]').forEach(b=>b.onclick=()=>tr(+b.dataset.t));tr(3);
 /* Animated picture of pl_daily_load: step names, order and table counts are the real ones, the speed is not */
@@ -60,4 +62,13 @@ q('#pend').classList.toggle('on',k>8);st.textContent=k>8?'All 9 steps finished':
 function next(){if(k>8)return;tm=setTimeout(()=>{k++;draw();next()},N[k][5])}
 btn.onclick=()=>{clearTimeout(tm);if(k>8){k=0;draw();next()}else{k=9;draw()}};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){k=0;draw();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(k==0)next()}},{rootMargin:'0px 0px -35% 0px'}).observe(box)}else draw();
+})();
+/* Table of contents: mark the section on screen */
+(()=>{
+const bar=q('.toc'),box=q('.toc>div'),as=qa('.toc a'),ss=as.map(a=>q(a.getAttribute('href')));let now=-1;
+function mark(){let k=-1;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<bar.offsetHeight+120)k=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=as.length-1;if(k==now)return;now=k;
+as.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+if(k>=0)box.scrollLeft=as[k].offsetLeft-box.clientWidth/2+as[k].offsetWidth/2}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 })();
