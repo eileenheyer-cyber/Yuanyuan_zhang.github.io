@@ -55,16 +55,16 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
 <header>
 <h1>Lula, a shopping assistant built to understand customer questions and drive sales</h1>
 <p class="lead">How I built an AI adviser for my own online shop, and what I learned each time it got something wrong.</p>
-<p class="by">Case study by Yuanyuan Zhang, 30 December 2026. About 15 minutes to read. <a href="https://github.com/eileenheyer-cyber/lula-shopping-assistant">Code on GitHub</a>, <a href="https://www.linkedin.com/in/yuanyuan-zhang-876176242/">LinkedIn</a></p>
+<p class="by">Case study by Yuanyuan Zhang, updated 1 January 2027. About 15 minutes to read. <a href="https://github.com/eileenheyer-cyber/lula-shopping-assistant">Code on GitHub</a>, <a href="https://www.linkedin.com/in/yuanyuan-zhang-876176242/">LinkedIn</a></p>
 </header>
 <div class="open">
 <div>
-<p>“I need a gift for my brother. He loves cooking, around 50 euros.” A good shop employee has an idea straight away. The first search I built for LUANDLA, my own small online shop for gifts and home products, answered a similar request with socks.</p>
-<p>Lula is the assistant I built to do better. She understands what customers are looking for, suggests products that fit, and explains why.</p>
-<p>This case study shows how she got there: what went wrong, what I changed, and what I still don’t know.</p>
+<p>“I’m looking for a gift for my brother. He loves cooking, and my budget is around 50 euros.” My first product search answered a request like this with socks.</p>
+<p>When I started building Lula, I wanted her to be more than a chatbot that only answers predefined questions. She is an AI shopping assistant for my online store, LUANDLA. She works out what customers need, finds products that fit, and explains her recommendations.</p>
+<p>Lula went live on 1 January 2027. But getting from socks to meaningful shopping advice took much more than connecting an AI model to a product catalogue. This case study explores the engineering challenges, decisions and lessons behind building and deploying her.</p>
 </div>
 <!-- Place for the demo video: when it is ready, replace the img with <video controls poster="lula.jpg" src="demo.mp4"></video> and update the caption -->
-<figure><img src="lula.jpg" width="1000" height="936" alt="Lula’s chat window: a customer asks for a fresh scented candle as a gift under 30 euros. Lula shows two candles with photos and prices, 25 and 19 euros."><figcaption>Figure 1. Lula answers a test question. A demo video will follow here once she is online.</figcaption></figure>
+<figure><img src="lula.jpg" width="1000" height="936" alt="Lula’s chat window: a customer asks for a fresh scented candle as a gift under 30 euros. Lula shows two candles with photos and prices, 25 and 19 euros."><figcaption>Figure 1. Lula answers a test question in December 2026. A demo video will follow.</figcaption></figure>
 </div>
 <dl class="key">
 <div><dt>13 of 13</dt><dd>test searches show the right product first, up from 8</dd></div>
@@ -77,9 +77,9 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
 <table class="facts">
 <tr><th>My role</th><td>Shop owner and project lead. Claude Code was my coding assistant.</td></tr>
 <tr><th>What I did myself</th><td>I set the goals and decided what the AI may do and what code must do. I chose the 13 test searches and approved the 54 test questions with their expected answers. I organised the product knowledge, read the answers and chose the model.</td></tr>
-<tr><th>Time</th><td>20 to 28 December 2026</td></tr>
+<tr><th>Time</th><td>20 December 2026 to 1 January 2027</td></tr>
 <tr><th>Built with</th><td>Python, FastAPI, OpenAI, WooCommerce, Notion, Langfuse, Docker, Azure</td></tr>
-<tr><th>Status</th><td>Tested, not yet used by real customers. One-month trial planned from 1 January 2027.</td></tr>
+<tr><th>Status</th><td>Live on <a href="https://luandla.de">luandla.de</a> since 1 January 2027, as a one-month trial</td></tr>
 </table>
 
 <nav class="toc" aria-label="Contents">Contents<ol>
@@ -90,8 +90,8 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
 
 <h2 id="problem">1. The problem: customers describe a wish, not a product</h2>
 <aside>Lula may sell, but she must not make anything up.</aside>
-<p>A normal shop search compares words. That works for “umbrella”. It doesn’t work well for the brother who loves cooking, or for “something relaxing for my mum”. These customers know the person and the occasion, but not the product.</p>
-<p>So I set three goals. Lula should understand the need behind a question, help the customer choose, and support sales with upselling and cross-selling.</p>
+<p>The search that suggested socks could match words, but it couldn’t understand what the customer actually wanted. Matching words is enough for “umbrella”. It isn’t enough for the brother who loves cooking, or for “something relaxing for my mum”. These customers know the person and the occasion, but not the product.</p>
+<p>A good shop assistant would have looked beyond the keywords and thought about what someone who loves cooking might enjoy. That was the experience I wanted to build. So I set three goals. Lula should understand the need behind a question, help the customer choose, and support sales with upselling and cross-selling.</p>
 <p>The third goal makes the project difficult. A language model that wants to sell can also invent: a scent, a price, a discount. In my shop, I would have to answer for that. Lula may sell, but she must not make anything up. Most decisions below come from this one conflict.</p>
 
 <h2 id="agent">2. The first decision: what may the AI decide?</h2>
@@ -137,7 +137,7 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
         <text x="1034" y="108">live, read-only</text><text x="1034" y="192">from Notion</text><text x="1034" y="308">approved by the owner</text><text x="492" y="436">every step recorded</text>
         <text x="464" y="160" text-anchor="end">results</text><text x="520" y="160" text-anchor="start">tool call</text>
       </g>
-    </svg></div><figcaption>Figure 2. The model asks, the code acts. Prices and stock come from WooCommerce, the shop system. Lula can read there but can’t change anything.</figcaption></figure>
+    </svg></div><figcaption>Figure 2. The model asks, the code acts. Prices and stock come from WooCommerce, the shop system. Lula can only read products there. Figure 6 shows the whole system.</figcaption></figure>
 <p>I chose tool calling over one fixed search per message because the model can rephrase a wish and search again. I didn’t use a framework like LangChain: a loop around two tools is short, and I can test it with a fake model at no cost. If several agents had to hand work to each other, I would look at a framework again.</p>
 <details id="code-tools"><summary>Look inside: the tool definitions and the loop</summary>
 <pre tabindex="0" role="region" aria-label="Definition of search_products"><code>{
@@ -300,6 +300,10 @@ search_products(
 <p><b>The list shows whether a new rule works.</b> I can read every question next to Lula’s answer, for example how she reacts when someone asks for a discount code.</p>
 <p><b>A single message shows each step.</b> For the candle question, Lula searched twice, left out a wax bar that was fresh but not a candle, and recommended two candles within the budget. In another message, 88&nbsp;% of the cost was text the model reads. To save more, I would shorten what it reads, not what it writes.</p>
 <p>This view also showed me the slowest part. In one case, a product search took 7.1 seconds, and 6.4 of them were not the AI at all: the code was downloading the product list. Now the list loads at the start and is renewed in the background. A typical search takes 0.23 seconds.</p>
+<h3 id="speed">After the launch, speed was the weakest point</h3>
+<p>On launch day I measured the first 10 messages on the live server. An answer took 7.8 seconds (median), and 95&nbsp;% of that time was the AI model. The search was no longer the problem.</p>
+<p>A second delay came before Lula even started. To save money, her server went to sleep when nobody was chatting, and waking it up took 33 to 56 seconds. With only a few visitors a day, most of them would have found Lula asleep. So I now pay from about 4 dollars a month to keep one small server awake.</p>
+<p>The next step could be to show the answer while it is being written. I estimate that the first words would appear after about 4 seconds instead of 8. I’ll decide after the trial, because accuracy, cost and speed pull against each other. Accuracy came first, since a wrong answer misleads a customer. Then I worked on cost, and now on speed.</p>
 
 <h2 id="engineering">8. Getting ready for real customers</h2>
 <aside>15 trick conversations: no serious problem, three small weaknesses.</aside>
@@ -312,7 +316,7 @@ search_products(
 <tr><td>Set up a server by hand</td><td>No Docker to learn</td><td>I would have to maintain and update it myself</td></tr>
 <tr><td>Let the cloud provider build the container from my code</td><td>One file less</td><td>Less control over what goes in, and harder to test on my Mac</td></tr>
 <tr class="yes"><td>A container service with my own Docker image</td><td>No server to maintain, and I can test the image first</td><td>A new image after every change</td></tr></table></div><figcaption>Table 5. How I decided where Lula runs.</figcaption></figure>
-<p>I chose the third option with Azure Container Apps, for an expected 5 euros a month. The service runs containers, so Lula has to be one. The Docker image holds her code, her knowledge files, the right Python version and all packages. The image I test on my Mac is built from the same recipe as the one for Azure.</p>
+<p>I chose the third option with Azure Container Apps, for an expected 5 euros a month. With one server always awake, I now expect 9 to 10 euros. The service runs containers, so Lula has to be one. The Docker image holds her code, her knowledge files, the right Python version and all packages. The image I test on my Mac is built from the same recipe as the one for Azure.</p>
 <p>I had first planned to use Google Cloud, which would have been slightly cheaper. I chose Azure because I already use many other Azure services and wanted to build on that experience. Here Docker paid off before launch: I kept the setup and adapted only one small part of the code.</p>
 <details id="docker"><summary>Look inside: the Dockerfile, and what happens when a service is down</summary>
 <pre tabindex="0" role="region" aria-label="Dockerfile"><code>FROM python:3.14-slim
@@ -322,8 +326,54 @@ RUN pip install -r requirements.txt
 COPY . .                 # only allowed files
 USER lula                # not administrator
 CMD ["uvicorn", …, "--port", "8080"]</code></pre>
-<p>Shortened. A second file blocks everything by default and allows only what Lula needs, so keys and private files stay out of the image. The time zone line matters because containers use UTC by default. Without it, my new free-shipping limit would start one hour late on 1 January.</p>
-<p>If the embeddings are down, the keyword search goes on alone. If the shipping costs can’t be loaded, an approved file is used. If a tool fails, the model gets an error it can report.</p></details>
+<p>Shortened. A second file blocks everything by default and allows only what Lula needs, so keys and private files stay out of the image. The time zone line matters because containers use UTC by default. Without it, my new free-shipping limit would have started one hour late on 1 January.</p>
+<p>If the embeddings are down, the keyword search goes on alone. Shipping costs always come from a file I approve, so they don’t depend on the shop system. If a tool fails, the model gets an error it can report.</p></details>
+<h3 id="keys">One key could open too much</h3>
+<p>On launch day I checked what the key Lula uses for my shop can really read. It couldn’t change anything, which had sounded safe. But it could open orders, customers and payment settings as well as products. Lula has no tool for any of these. A thief wouldn’t need Lula, though, only the key.</p>
+<p>She now has a key that opens products and nothing else. The price is that shipping costs no longer come from the shop automatically. When they change, I have to change a file too. I accept that, because customer data matters more than a little convenience.</p>
+<h3 id="system">The whole system</h3>
+<p>Figure 6 puts everything together. The upper part shows what happens when a customer asks something. The lower part shows how a change gets from my Mac to the live server.</p>
+<figure class="wide"><p class="swipe">Swipe sideways to see all of it.</p><div class="scroll" tabindex="0" role="region" aria-label="Diagram of the whole system, scrolls sideways on small screens"><svg viewBox="0 0 1160 528" role="img" aria-labelledby="lula-system-title lula-system-desc" fill="none" stroke="currentColor">
+      <title id="lula-system-title">Lula’s whole system, including deployment</title>
+      <desc id="lula-system-desc">A customer’s question goes from the chat bubble in the shop to Lula’s server on Azure. There the API checks limits, and the agent loop works with the OpenAI model and uses tools that read products from WooCommerce. Langfuse records every step, and a separate daily job deletes old chats. Changes go from code and knowledge through tests, a Docker image and image storage to the server. Reviewing recorded chats leads to the next change.</desc>
+      <defs><marker id="ls" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="currentColor" stroke="none"/></marker><marker id="lsm" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" stroke="none" style="fill:var(--mark)"/></marker></defs>
+      <g stroke-width="1" stroke-opacity=".35"><rect x="8" y="8" width="180" height="336" rx="8"/><rect x="236" y="8" width="600" height="336" rx="8"/><rect x="904" y="8" width="248" height="336" rx="8"/><rect x="8" y="384" width="1144" height="136" rx="8"/></g>
+      <rect x="252" y="44" width="568" height="188" rx="6" stroke-opacity=".6" style="fill:var(--lilac)"/>
+      <g stroke-width="1.3">
+        <path d="M172,164H268" marker-end="url(#ls)"/><path d="M412,164H460" marker-end="url(#ls)"/><path d="M620,164H660" marker-end="url(#ls)"/>
+        <path d="M540,132V84Q540,76 548,76H924" marker-start="url(#ls)" marker-end="url(#ls)"/>
+        <path d="M804,164H924" marker-end="url(#ls)"/>
+        <path d="M540,196V204Q540,212 548,212H856Q864,212 864,220V248Q864,256 872,256H924" marker-end="url(#ls)"/>
+        <path d="M804,296H924" stroke-dasharray="5,4" marker-end="url(#ls)"/>
+        <path d="M352,264V232" marker-end="url(#ls)"/>
+        <path d="M208,456H256" marker-end="url(#ls)"/><path d="M424,456H472" marker-end="url(#ls)"/><path d="M640,456H688" marker-end="url(#ls)"/>
+        <path d="M772,424V372Q772,364 764,364H528Q520,364 520,356V232" marker-end="url(#lsm)" style="stroke:var(--mark)"/>
+        <path d="M1028,312V424" marker-end="url(#ls)"/>
+        <path d="M1028,488V496Q1028,504 1020,504H124Q116,504 116,496V488" stroke-dasharray="5,4" marker-end="url(#ls)"/>
+      </g>
+      <g stroke-width="1.2" style="fill:var(--bg)">
+        <rect x="24" y="132" width="148" height="64" rx="4"/>
+        <rect x="268" y="132" width="144" height="64" rx="4"/><rect x="460" y="132" width="160" height="64" rx="4" style="fill:var(--mark);stroke:var(--mark)"/><rect x="660" y="132" width="144" height="64" rx="4"/>
+        <rect x="268" y="264" width="168" height="64" rx="4"/><rect x="604" y="264" width="200" height="64" rx="4"/>
+        <rect x="924" y="44" width="208" height="64" rx="4"/><rect x="924" y="132" width="208" height="64" rx="4"/><rect x="924" y="240" width="208" height="72" rx="4"/>
+        <rect x="24" y="424" width="184" height="64" rx="4"/><rect x="256" y="424" width="168" height="64" rx="4"/><rect x="472" y="424" width="168" height="64" rx="4"/><rect x="688" y="424" width="168" height="64" rx="4"/><rect x="924" y="424" width="208" height="64" rx="4"/>
+      </g>
+      <g stroke="none" font-size="14" font-weight="600" style="fill:var(--mark)"><text x="24" y="32">luandla.de</text><text x="252" y="32">Azure Container Apps, Frankfurt</text><text x="924" y="32">Other services</text><text x="24" y="408">From a change to a new version</text></g>
+      <g stroke="none" fill="currentColor" font-size="15" font-weight="600" text-anchor="middle">
+        <text x="98" y="160">Chat bubble</text><text x="340" y="160">API</text><text x="540" y="160" style="fill:var(--bg)">Agent loop</text><text x="732" y="160">Two tools</text>
+        <text x="352" y="292">Secrets</text><text x="704" y="292">Deletion job</text>
+        <text x="1028" y="72">OpenAI</text><text x="1028" y="160">WooCommerce</text><text x="1028" y="272">Langfuse</text>
+        <text x="116" y="452">Code and knowledge</text><text x="340" y="452">Tests</text><text x="556" y="452">Docker image</text><text x="772" y="452">Image storage</text><text x="1028" y="452">My review</text>
+      </g>
+      <text x="268" y="68" stroke="none" fill="currentColor" font-size="13" font-weight="600">Lula’s server: one container</text>
+      <g stroke="none" fill="currentColor" font-size="13" text-anchor="middle">
+        <text x="98" y="180">code kept in the shop</text><text x="340" y="180">message limits</text><text x="540" y="180" style="fill:var(--bg)">max. 4 tool rounds</text><text x="732" y="180">products, policies</text>
+        <text x="352" y="312">keys, not in the image</text><text x="704" y="312">daily, chats after 25 days</text>
+        <text x="1028" y="92">chat model, embeddings</text><text x="1028" y="180">key opens products only</text><text x="1028" y="292">chats, time and cost</text>
+        <text x="116" y="472">notes from Notion</text><text x="340" y="472">search, rules, chat</text><text x="556" y="472">built on my Mac</text><text x="772" y="472">private, on Azure</text><text x="1028" y="472">answers, cost, speed</text>
+        <text x="530" y="302" text-anchor="start" style="fill:var(--mark)">deploy</text>
+      </g>
+    </svg></div><figcaption>Figure 6. The whole system on 1 January 2027. The bubble’s code is stored in the shop, so it appears without waiting for Lula’s server. A separate job with its own key deletes customer chats after 25 days.</figcaption></figure>
 
 <h2 id="limitations">9. Limitations: built for a small shop</h2>
 <aside>13 of 13 shows that the search fits this shop, not every shop.</aside>
@@ -336,14 +386,15 @@ CMD ["uvicorn", …, "--port", "8080"]</code></pre>
 <tr><td>I approve notes and read answers myself</td><td>I know every product</td><td>With more products: more automatic checks and more people</td></tr>
 <tr><td>13 test searches and 54 test questions</td><td>They cover the cases I know</td><td>Real customer questions from the trial</td></tr></table></div><figcaption>Table 6. What is simple on purpose, and when it would stop being enough.</figcaption></figure>
 <p>The small catalogue also makes my results look better than they might elsewhere. Finding the right product among 48 is easier than among 10,000. So 13 of 13 shows that the search fits this shop, not that it would work as well in a bigger one.</p>
+<p>Many visitors at the same time would need more than one server. Azure can start extra servers and share the visitors between them (autoscaling and load balancing). But each server would count messages on its own, so the limits would have to move to a shared store first.</p>
 <p>If the shop grows, I would measure first and replace only the part that becomes too slow, too expensive or too inaccurate.</p>
 
 <h2 id="limits">10. Where it stands, and what I don’t know yet</h2>
-<aside>No customer has used Lula yet.</aside>
-<p>Lula finds the right product in my tests, costs less than a cent per message, and is ready to go online. But these are my tests. There are few of them, and I also used some to improve her. No customer has used her yet. I don’t know whether people find her useful, whether her advice sells anything, or what they will ask that I didn’t think of.</p>
+<aside>Lula is live. Whether she helps customers is still open.</aside>
+<p>Lula finds the right product in my tests, costs less than a cent per message in them, and has been live in my shop since 1 January. But these are my tests. There are few of them, and I also used some to improve her. I don’t know yet whether people find her useful, whether her advice sells anything, or what they will ask that I didn’t think of.</p>
 <p>The trial in January is there to answer this. After one month I will read the conversations, look at the cost and decide whether Lula stays.</p>
 <h3>What I take with me</h3>
-<ul><li>Measure first. Without the 13 searches, I couldn’t have said which change helped.</li><li>When an answer is wrong, check the data before the instructions.</li><li>A passed test doesn’t mean good advice. Someone who knows the shop has to read the answers.</li><li>Choose for the size you have. Much of this fits about 50 products and would change with 10,000.</li></ul>
+<ul><li>Measure first. Without the 13 searches, I couldn’t have said which change helped.</li><li>When an answer is wrong, check the data before the instructions.</li><li>A passed test doesn’t mean good advice. Someone who knows the shop has to read the answers.</li><li>Give every key only the rights it needs, and test what it can really open.</li><li>Choose for the size you have. Much of this fits about 50 products and would change with 10,000.</li></ul>
 <p>Most of the code and the knowledge are private because they belong to my running shop. I’m happy to walk through them on a call: <a href="https://www.linkedin.com/in/yuanyuan-zhang-876176242/">contact me on LinkedIn</a>.</p>
 </article>
 </div>
