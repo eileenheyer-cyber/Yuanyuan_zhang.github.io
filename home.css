@@ -13,7 +13,6 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
 .site a:focus-visible,.top a:focus-visible,.end a:focus-visible{outline-color:#fff}
 .w{max-width:1244px;margin:0 auto;padding-left:32px;padding-right:32px}
-.nb{white-space:nowrap}
 .skip{position:absolute;left:16px;top:-80px;z-index:20;background:#fff;color:var(--ink);padding:10px 18px;border-radius:var(--r-btn)}
 .skip:focus{top:12px}
 
@@ -50,16 +49,18 @@ nav .btn{padding:8px 16px}
 .site header{padding-top:14px;padding-bottom:14px}
 
 /* Hero */
-.top{background:linear-gradient(var(--blue),#3d5be000 30%),linear-gradient(#ffffff12 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/54px 54px,linear-gradient(var(--blue) 40%,#3550d0);color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:72px;align-items:center;padding-top:56px;padding-bottom:96px}
-.hero h1{font-size:clamp(44px,6.5vw,86px);line-height:.98;margin-bottom:34px}
-.hero p{margin:0;font-size:18px;color:#e6eaff;max-width:36em;text-wrap:pretty}
-.hero .lead{font-size:23px;line-height:1.42;color:#fff;max-width:29em;margin-bottom:16px}
-.hero .avail{display:flex;gap:12px;margin-top:24px;color:#fff}
-.hero .avail b{font-weight:600}
-.hero .avail:before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:#7ee2a8}
-.hero .acts{margin-top:34px;align-items:center}
-.hero .acts .btn{padding:15px 28px}
+.top{background:linear-gradient(var(--blue),#3d5be000 30%),linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/54px 54px,linear-gradient(var(--blue) 40%,#3550d0);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center;padding-top:56px;padding-bottom:96px}
+.hero h1{font-size:clamp(60px,5.9vw,75px);line-height:1}
+.hero h1 span{display:block;margin-top:18px;font-size:.45em;line-height:1.2;letter-spacing:-.015em}
+.hero p{margin:0;max-width:34em;text-wrap:pretty}
+.hero .lead{margin-top:40px;font-size:22px;line-height:1.45;max-width:29em}
+.hero .more-in{margin-top:16px;color:#e6eaff}
+.hero .avail{position:relative;margin-top:36px;padding-left:24px;font-size:17px;line-height:1.5;color:#e6eaff}
+.hero .avail b{display:block;font-size:18px;font-weight:600;color:#fff}
+.hero .avail:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px #7ee2a833}
+.hero .acts{margin-top:36px}
+.hero .btn{padding:15px 28px;text-align:center}
 .me img{border-radius:var(--r-card)}
 
 /* Main projects */
@@ -145,13 +146,19 @@ nav .btn{padding:8px 16px}
 .want{font-size:20px;margin:16px 0 0;max-width:34em}
 .copy{margin:72px 0 0;font-size:16px;color:#c8d0f3}
 
+@media(max-width:1160px){
+  /* Tablet: headline across the top, text and portrait side by side */
+  .hero{grid-template:"h h" auto "lead me" auto "in me" auto "av me" auto "act me" 1fr/minmax(0,1fr) 300px;gap:0 48px;align-items:start}
+  .hero>div:first-child{display:contents}
+  .hero h1{grid-area:h;font-size:clamp(60px,8.6vw,80px);margin-bottom:40px}
+  .hero .lead{grid-area:lead;margin-top:0}.hero .more-in{grid-area:in}.hero .avail{grid-area:av}.hero .acts{grid-area:act}.me{grid-area:me}
+}
 @media(max-width:1100px){
   .big{grid-template-columns:minmax(0,1fr);padding:40px}
   .stage{order:-1;aspect-ratio:16/10}
   .lula .stage{padding-left:18%;padding-right:18%}
   .penny .stage,.hir .stage{padding:0 9%}
   .can{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px var(--gap)}.can h3{min-height:0}
-  .hero{grid-template-columns:minmax(0,1fr) 270px;gap:44px}
 }
 @media(max-width:900px){
   :root{--sec:68px;--gap:20px}
@@ -169,10 +176,15 @@ nav .btn{padding:8px 16px}
   .flow .both:before{content:"⇅"!important}
 }
 @media(max-width:700px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:56px}
-  .hero h1{font-size:clamp(38px,11.6vw,60px);margin-bottom:22px}
-  .hero .lead{font-size:20px}
-  .me img{aspect-ratio:1;object-fit:cover;object-position:top}
+  /* Phone: portrait beside the availability, then the lead, full-width buttons and the details */
+  .hero{grid-template:"h h" auto "me av" auto "lead lead" auto "act act" auto "in in" auto/minmax(0,.8fr) minmax(0,1fr);gap:0 20px;padding-top:28px;padding-bottom:56px}
+  .hero h1{font-size:clamp(46px,14.4vw,76px);line-height:.96;margin-bottom:28px}
+  .hero h1 span{margin-top:16px;font-size:clamp(23px,6.6vw,32px)}
+  .me img{border-radius:18px}
+  .hero .avail{align-self:center;margin:0;padding-left:0;font-size:16px;line-height:1.45}
+  .hero .avail b{padding-left:22px;margin-bottom:6px}.hero .avail:before{left:4px;top:7px}
+  .hero .lead{margin-top:28px;font-size:20px}
+  .hero .acts{margin-top:24px}.hero .more-in{margin-top:28px}.hero .btn{flex:1 1 150px;padding:14px 12px}
   .work .w{padding-left:10px;padding-right:10px}
   .head{padding:0 10px}
   .big{padding:10px 10px 26px;gap:24px;border-radius:20px}
