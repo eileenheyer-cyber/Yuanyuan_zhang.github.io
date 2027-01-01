@@ -28,12 +28,12 @@ a:focus-visible,summary:focus-visible,.scroll:focus-visible,pre:focus-visible{ou
 .by,.toc,table,figcaption,.swipe,details>summary,.chat,svg{font-family:var(--sans)}
 .by{color:var(--soft);font-size:16px;margin:0;padding-bottom:22px;border-bottom:1px solid var(--ink)}
 .open{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:56px;align-items:start;margin:34px 0 40px}.open p:first-child{font-size:21px;line-height:1.55}.open figure{margin:0}.open img{width:100%}
-.brief{display:grid;grid-template-columns:minmax(0,790px) minmax(0,1fr);gap:50px}
+.brief{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}.brief .facts{max-width:790px}
 aside{float:right;clear:right;width:240px;margin:4px -290px 20px 0;border-top:2px solid var(--mark);padding-top:12px;font-size:20px;line-height:1.4;text-wrap:balance}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;margin:0}
 th{text-align:left;font-weight:600;padding:7px 16px 7px 0;border-bottom:1px solid var(--ink)}td{vertical-align:top;padding:7px 16px 7px 0;border-bottom:1px solid var(--line)}th:last-child,td:last-child{padding-right:0}
 .facts th{border-bottom:1px solid var(--line);width:128px;vertical-align:top}.facts tr:first-child>*{border-top:1px solid var(--line)}tr.yes{color:var(--mark);font-weight:600}.num{font-variant-numeric:tabular-nums}
-.toc{font-size:16px;color:var(--soft);padding-top:7px}.toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:2px 0;break-inside:avoid}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.toc{font-size:16px;line-height:1.45;color:var(--soft)}.toc p{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 14px}.toc ol{margin:0;padding:0;list-style:none;counter-reset:c;columns:2;column-gap:50px}.toc li{counter-increment:c;position:relative;margin:0;padding:10px 0 11px 36px;border-top:1px solid var(--line);break-inside:avoid}.toc li::before{content:counter(c);position:absolute;left:0;color:var(--mark);font-weight:600}.toc a{display:block;font-weight:600;text-decoration:none}.toc a:hover{text-decoration:underline}
 figure{margin:24px 0 26px}figcaption{color:var(--soft);font-size:14.5px;line-height:1.5;margin-top:9px}
 .wide{width:min(1080px,100vw - 48px);clear:right}figcaption{max-width:740px}h2{margin-right:-290px}
 .scroll{overflow-x:auto}.scroll svg,.scroll img{display:block;width:100%;min-width:700px;height:auto}.scroll table{min-width:560px}.scroll img+img{margin-top:10px}
@@ -46,7 +46,7 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
 .band{background:light-dark(#e9e6f3,#2a2734)}.in{width:min(1080px,100% - 48px);margin:0 auto;padding:26px 0 44px}.page{padding-top:48px}.back{display:flex;justify-content:space-between;gap:24px;font:600 16px/1.5 var(--sans);margin:0 0 40px}.band .lead,.band .by,.band figcaption{color:light-dark(#4b4954,#c4c1ce)}
 .key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:0}.key div{border-top:1px solid var(--ink);padding-top:14px}.key dt{font-size:38px;line-height:1.1;font-weight:600;color:var(--mark)}.facts{align-self:start}.key dd{text-wrap:balance;margin:8px 0 0;font:400 16px/1.45 var(--sans)}
 @media(max-width:1130px){article{width:100%}h2{margin-right:0}aside{float:none;width:auto;margin:0 0 16px;border:0;padding:0;color:var(--mark)}.wide{width:100%}.open{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px}.brief{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:760px){.scroll svg{min-width:900px}.swipe{display:block}body{font-size:17px}.page{width:calc(100% - 40px);padding-top:32px}h1{font-size:29px}.lead,.open p:first-child{font-size:18.5px}h2{font-size:22px;margin-top:44px}aside{font-size:18.5px}.open{grid-template-columns:minmax(0,1fr);margin-top:26px}.pair{grid-template-columns:minmax(0,1fr)}.swipe{display:block}.facts th{width:96px}.in{width:calc(100% - 40px)}.back{margin-bottom:26px}.key{grid-template-columns:minmax(0,1fr);gap:18px}.key dt{font-size:32px}}
+@media(max-width:760px){.toc ol{columns:1}.scroll svg{min-width:900px}.swipe{display:block}body{font-size:17px}.page{width:calc(100% - 40px);padding-top:32px}h1{font-size:29px}.lead,.open p:first-child{font-size:18.5px}h2{font-size:22px;margin-top:44px}aside{font-size:18.5px}.open{grid-template-columns:minmax(0,1fr);margin-top:26px}.pair{grid-template-columns:minmax(0,1fr)}.swipe{display:block}.facts th{width:96px}.in{width:calc(100% - 40px)}.back{margin-bottom:26px}.key{grid-template-columns:minmax(0,1fr);gap:18px}.key dt{font-size:32px}}
 </style>
 </head>
 <body>
@@ -82,8 +82,17 @@ details{margin:18px 0 22px;border-block:1px solid var(--line)}summary{cursor:poi
 <tr><th>Status</th><td>Live on <a href="https://luandla.de">luandla.de</a> since 1 January 2027, as a one-month trial</td></tr>
 </table>
 
-<nav class="toc" aria-label="Contents">Contents<ol>
-<li><a href="#problem">The problem</a></li><li><a href="#agent">What the AI may decide</a></li><li><a href="#rag">Fixing the search</a></li><li><a href="#gaps">Stopping false claims</a></li><li><a href="#knowledge">Organising the knowledge</a></li><li><a href="#sales">Learning to sell</a></li><li><a href="#evaluation">Quality, cost and speed</a></li><li><a href="#engineering">Getting ready for customers</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#limits">Where it stands</a></li>
+<nav class="toc" aria-label="Contents"><p>The engineering decisions, chapter by chapter</p><ol>
+<li><a href="#problem">Requirements: sell, but never invent</a>The conflict behind most decisions on this page</li>
+<li><a href="#agent">Architecture: model or code?</a>If a mistake would mislead a customer, code decides</li>
+<li><a href="#rag">Retrieval: from word match to hybrid search</a>Tests first, then three levels: from 8 to 13 of 13 right</li>
+<li><a href="#gaps">Grounding: making gaps visible</a>Every result names its missing words, so the model doesn’t have to guess</li>
+<li><a href="#knowledge">Knowledge design: one source per fact</a>Facts in the shop, context in notes, decisions in code</li>
+<li><a href="#sales">Agent behaviour: steps, not permissions</a>“You may” was ignored, “search once more” worked</li>
+<li><a href="#evaluation">Evaluation: quality against cost and speed</a>54 test questions, and from 4.2 to 0.7 cents per message</li>
+<li><a href="#engineering">Deployment and security</a>My own Docker image, 15 trick conversations, a key that opens products only</li>
+<li><a href="#limitations">Scaling: what would break first</a>Simple on purpose for 48 products, with the next limits named</li>
+<li><a href="#limits">Results and open questions</a>What my tests show, and what only real customers can</li>
 </ol></nav>
 </div>
 <figure class="wide" style="margin:56px 0 0"><h2 id="system" style="margin:0 0 18px">The system at a glance</h2><p class="swipe">Swipe sideways to see all of it.</p><div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens"><svg viewBox="0 0 1160 640" role="img" aria-labelledby="lula-arch-title lula-arch-desc"><title id="lula-arch-title">Lula’s architecture, from the customer to deployment</title><desc id="lula-arch-desc">A customer’s question goes from the chat bubble in the shop to Lula’s server on Azure. The API checks limits, the AI agent asks the OpenAI model what to do and uses tools that read live products from WooCommerce. Langfuse records every step. Changes go from Notion and GitHub through tests and a Docker image to the server, and the owner’s review leads to the next change.</desc><defs><clipPath id="woo"><rect x="0" y="8" width="8.4" height="8"/></clipPath><marker id="am" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto-start-reverse"><path d="M0,0L11,5.5L0,11z" style="fill:var(--mark);stroke:none"/></marker><marker id="as" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4.0" orient="auto-start-reverse"><path d="M0,0L8,4.0L0,8z" style="fill:var(--soft);stroke:none"/></marker><marker id="ad" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4.0" orient="auto-start-reverse"><path d="M0,0L8,4.0L0,8z" style="fill:light-dark(#1d7a42,#7fd09c);stroke:none"/></marker></defs>
