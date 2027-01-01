@@ -42,3 +42,5 @@
 .shots .im{padding:12px}}
 @media(max-width:700px){.tw{overflow:visible}.tw table,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tw tbody tr{padding:16px 18px;border-bottom:1px solid var(--line)}.tw tbody tr:last-child{border:0}.tw tbody th,.tw tbody td,.tw.ops2 tbody th{width:auto;padding:0;border:0}.tw td{margin-top:8px}.tw td::before{content:attr(data-l);display:block;font-size:14px;color:var(--mut)}
 .tech .nums b{font-size:34px}}
+/* Language switch first in the scrolling phone menu */
+@media(max-width:900px){.tech header nav a[hreflang]{order:-1}}
