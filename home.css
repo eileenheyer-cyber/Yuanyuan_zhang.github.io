@@ -138,9 +138,9 @@ nav .btn{padding:8px 16px}
 .cov span{display:block;margin-top:10px}
 
 /* About and contact */
-.about{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:48px;padding-top:0}
-.about p{font-size:20px;margin:0;text-wrap:pretty}
-.about p+p{margin-top:16px}
+.about{padding-top:0}
+.about>div{columns:2;column-gap:64px;margin-top:32px}
+.about p{margin:0 0 18px;font-size:19px;break-inside:avoid;text-wrap:pretty}
 .end{background:var(--deep);color:#fff;padding-bottom:36px}
 .want{font-size:20px;margin:16px 0 0;max-width:34em}
 .copy{margin:72px 0 0;font-size:16px;color:#c8d0f3}
@@ -167,7 +167,6 @@ nav .btn{padding:8px 16px}
   .flow ol{grid-template-columns:minmax(0,1fr);gap:26px}
   .flow li+li:before{content:"↓";left:0;right:0;top:-22px;width:auto;transform:none}
   .flow .both:before{content:"⇅"!important}
-  .about{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 @media(max-width:700px){
   .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:56px}
@@ -183,6 +182,7 @@ nav .btn{padding:8px 16px}
   .stage{aspect-ratio:5/4}
   .lula .stage{padding-left:9%;padding-right:9%}
   .penny .stage,.hir .stage{padding:0 4%}
+  .about>div{columns:1;margin-top:22px}
   .can,.three{grid-template-columns:minmax(0,1fr)}.can{gap:36px}
   .cov{grid-template-columns:repeat(3,62%);overflow-x:auto;gap:14px;margin-right:-20px;padding-bottom:8px}
 }
