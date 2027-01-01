@@ -48,16 +48,16 @@ nav .btn{padding:8px 16px}
 .site{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
 .site header{padding-top:14px;padding-bottom:14px}
 
-/* Hero */
+/* Hero: three text levels only, headline, second line, body */
 .top{background:linear-gradient(var(--blue),#3d5be000 30%),linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/54px 54px,linear-gradient(var(--blue) 40%,#3550d0);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center;padding-top:56px;padding-bottom:96px}
 .hero h1{font-size:clamp(60px,5.9vw,75px);line-height:1}
 .hero h1 span{display:block;margin-top:18px;font-size:.45em;line-height:1.2;letter-spacing:-.015em}
-.hero p{margin:0;max-width:34em;text-wrap:pretty}
-.hero .lead{margin-top:40px;font-size:22px;line-height:1.45;max-width:29em}
-.hero .more-in{margin-top:16px;color:#e6eaff}
-.hero .avail{position:relative;margin-top:36px;padding-left:24px;font-size:17px;line-height:1.5;color:#e6eaff}
-.hero .avail b{display:block;font-size:18px;font-weight:600;color:#fff}
+.hero p{margin:0;max-width:33em;font-size:19px;line-height:1.5;text-wrap:pretty}
+.hero .lead{margin-top:36px}
+.hero .more-in{margin-top:14px}
+.hero .avail{position:relative;margin-top:32px;padding-left:24px}
+.hero .avail b{display:block;font-weight:600}
 .hero .avail:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px #7ee2a833}
 .hero .acts{margin-top:36px}
 .hero .btn{padding:15px 28px;text-align:center}
@@ -181,9 +181,10 @@ nav .btn{padding:8px 16px}
   .hero h1{font-size:clamp(46px,14.4vw,76px);line-height:.96;margin-bottom:28px}
   .hero h1 span{margin-top:16px;font-size:clamp(23px,6.6vw,32px)}
   .me img{border-radius:18px}
-  .hero .avail{align-self:center;margin:0;padding-left:0;font-size:16px;line-height:1.45}
+  .hero p{font-size:17px}
+  .hero .avail{align-self:center;margin:0;padding-left:0;line-height:1.4}
   .hero .avail b{padding-left:22px;margin-bottom:6px}.hero .avail:before{left:4px;top:7px}
-  .hero .lead{margin-top:28px;font-size:20px}
+  .hero .lead{margin-top:28px}
   .hero .acts{margin-top:24px}.hero .more-in{margin-top:28px}.hero .btn{flex:1 1 150px;padding:14px 12px}
   .work .w{padding-left:10px;padding-right:10px}
   .head{padding:0 10px}
