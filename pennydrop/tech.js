@@ -1,7 +1,9 @@
 /* All rows are made up; tables, columns and checks are the real ones. */
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 /* Mark the chosen button before the content changes. The marker is a new element each time, so the browser has to redraw it. */
-function press(n,k){qa(`[data-${n}]`).forEach((b,i)=>{b.setAttribute('aria-pressed',i==k);b.classList.toggle('on',i==k);const m=b.querySelector('.mk');if(m)m.remove();if(i==k&&b.closest('.seg'))b.insertAdjacentHTML('beforeend','<i class="mk" aria-hidden="true"></i>')})}
+function press(n,k){qa(`[data-${n}]`).forEach((b,i)=>{b.setAttribute('aria-pressed',i==k);b.classList.toggle('on',i==k);const m=b.querySelector('.mk');if(m)m.remove();if(i==k&&b.closest('.seg'))b.insertAdjacentHTML('beforeend','<i class="mk" aria-hidden="true"></i>')});redraw(q(`[data-${n}]`).closest('.seg,ol'))}
+/* Some browsers keep showing the old button: draw the whole row again, just after the click and once more a moment later */
+function redraw(e){const go=()=>requestAnimationFrame(()=>{e.style.opacity='.99';requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.opacity=''}))});go();clearTimeout(e.rd);e.rd=setTimeout(go,150)}
 /* German page: tech-de.js is loaded first and holds the translations */
 const tx=x=>typeof x=='string'?(window.DE||{})[x]||x:Array.isArray(x)?x.map(tx):x&&typeof x=='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,tx(v)])):x;
 const V=tx([
