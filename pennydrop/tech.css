@@ -22,7 +22,7 @@
 .dev{margin:18px auto 0;border:2px dashed var(--or);border-radius:14px;padding:16px;background:#FFF9F4}.dev>p{margin:0 0 12px;font-weight:600;font-size:15.5px}.dev .chip{margin-right:8px}.devf{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}.devf .ar{text-align:center;color:var(--ort);font-size:20px}.devf .nd{height:100%}.devf .no{border:2px dashed var(--or);background:none}.devf .no span{color:var(--ort)}
 .tech .pill{margin-top:0;border-top:0}.pill .tags{margin-top:16px}
 /* Pipeline */
-.sched{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.sched li{margin:0;border-top:2px solid var(--blue);padding-top:14px}.sched b{display:block;font-weight:600;margin-bottom:4px}.sched span{color:var(--mut)}
+.sched{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}.sched li{margin:0;border-top:2px solid var(--blue);padding-top:14px}.sched b{display:block;font-weight:600;margin-bottom:4px}.sched span{color:var(--mut)}
 .tech .pl,.tech .ex,.tech .run,.tech .shots,.tech .trace,.tech .chain{margin-top:24px}
 /* Tables */
 .tw{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}.tw th,.tw td{padding:15px 22px}.tw thead th{background:#F7F8FC;color:var(--mut)}.tw tbody th{font-size:16px;font-weight:600;color:var(--tx);width:28%}.tw tbody tr:last-child th{border:0}.tw td{color:#3F424E}.tw.ops2 tbody th{width:17%}
