@@ -44,3 +44,7 @@
 .tech .nums b{font-size:34px}}
 /* Language switch first in the scrolling phone menu */
 @media(max-width:900px){.tech header nav a[hreflang]{order:-1}}
+/* Switcher buttons: the marker is its own element (see press() in tech.js) */
+.tech .seg button{position:relative;z-index:0}
+.tech .seg button[aria-pressed=true]{box-shadow:none}
+.tech .seg .mk{position:absolute;inset:0;z-index:-1;background:#fff;border-top:3px solid var(--blue)}

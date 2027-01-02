@@ -1,5 +1,7 @@
 /* All rows are made up; tables, columns and checks are the real ones. */
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+/* Mark the chosen button before the content changes. The marker is a new element each time, so the browser has to redraw it. */
+function press(n,k){qa(`[data-${n}]`).forEach((b,i)=>{b.setAttribute('aria-pressed',i==k);b.classList.toggle('on',i==k);const m=b.querySelector('.mk');if(m)m.remove();if(i==k&&b.closest('.seg'))b.insertAdjacentHTML('beforeend','<i class="mk" aria-hidden="true"></i>')})}
 /* German page: tech-de.js is loaded first and holds the translations */
 const tx=x=>typeof x=='string'?(window.DE||{})[x]||x:Array.isArray(x)?x.map(tx):x&&typeof x=='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,tx(v)])):x;
 const V=tx([
@@ -7,17 +9,17 @@ const V=tx([
 {t:'staging.woocommerce_orders',h:'Same order, clean types',p:'Text becomes numbers, empty values become NULL and emails get one spelling, so the same customer is not counted twice. Test orders are left out here.',r:[['order_id','1042',''],['status',"'completed'",''],['customer_id','NULL','*guest'],['discount_total','2.44','*number'],['shipping_total','0.00','*number'],['total_tax','4.17','*number'],['total','26.10','*number'],['billing_email',"'anna@example.com'",'*one spelling']]},
 {t:'mart.fact_order_items',h:'Ready to answer questions',p:'The order line now has its cost and margin. The customer is only a number: no name, no email, no address.',r:[['order_id','1042',''],['order_date_key','20261204','→ dim_date'],['customer_key','118','→ dim_customer'],['product_key','501','→ dim_product'],['quantity','1',''],['net_revenue','21.93','*without VAT'],['cogs_net','16.00','*purchase price'],['gross_margin','5.93','*21.93 − 16.00']]},
 {t:'Example calculation',h:'A decision, not a table',p:'€5.93 margin looks fine until the parcel and the payment fee are taken off. So this sale lost money, and the price needs to change.',r:[['Gross margin','€5.93','from the mart'],['Parcel','−€5.50',''],['Payment fee','−€0.82',''],['Left','−€0.39','!loss'],['Suggested price','€34','*instead of €29']]}]);
-function step(k){const v=V[k];q('#et').innerHTML=`<p class="mono" style="margin:0 0 8px;color:var(--mut)">${v.t}</p><table>${v.r.map(([a,b,c])=>`<tr><td class="${k<3?'mono':''}">${a}</td><td class="${k<3?'mono':''} ${c[0]=='!'?'red':''}">${b}</td><td class="${c[0]=='*'?'ch':'m'}">${c.replace(/^[*!]/,'')}</td></tr>`).join('')}</table>`;q('#eh').textContent=v.h;q('#ep').textContent=v.p;qa('[data-s]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+function step(k){press('s',k);const v=V[k];q('#et').innerHTML=`<p class="mono" style="margin:0 0 8px;color:var(--mut)">${v.t}</p><table>${v.r.map(([a,b,c])=>`<tr><td class="${k<3?'mono':''}">${a}</td><td class="${k<3?'mono':''} ${c[0]=='!'?'red':''}">${b}</td><td class="${c[0]=='*'?'ch':'m'}">${c.replace(/^[*!]/,'')}</td></tr>`).join('')}</table>`;q('#eh').textContent=v.h;q('#ep').textContent=v.p}
 qa('[data-s]').forEach(b=>b.onclick=()=>step(+b.dataset.s));step(0);
 const A=['run_woocommerce','run_ga4','run_gsc','run_dhl','run_costs','run_email','check_raw','load_mart','check_mart'];
 const C=[['raw','empty_table','raw.woocommerce_orders',1284,1],['raw','row_count_drop','raw.woocommerce_orders',0,10],['raw','source_freshness','staging.ga4_daily_traffic',2,3],['mart','order_total','mart.fact_orders',0,.01],['mart','orphan_keys','mart.fact_order_items.product_key',0,0]];
-function run(bad){q('#pp').innerHTML=A.map((n,i)=>`<span class="mono ${bad&&i==6?'e':bad&&i>6?'x':''}">${bad&&i==6?'✕ ':bad&&i>6?'':'✓ '}${n}</span>`).join('<i>→</i>');
+function run(bad){press('r',+bad);q('#pp').innerHTML=A.map((n,i)=>`<span class="mono ${bad&&i==6?'e':bad&&i>6?'x':''}">${bad&&i==6?'✕ ':bad&&i>6?'':'✓ '}${n}</span>`).join('<i>→</i>');
 q('#cr').innerHTML=(bad?C.slice(0,3):C).map(([s,n,o,v,t],i)=>{const e=bad&&i==1;if(bad&&i==0)v=745;if(e)v=41.98;return`<tr><td class="mono">${s}</td><td class="mono">${n}</td><td class="mono">${o}</td><td class="n mono">${v}</td><td class="n mono">${t}</td><td class="n"><span class="chip ${e?'':'k'}" ${e?'style="background:#FBE4DF;color:var(--red)"':''}>${e?tx('error'):'ok'}</span></td></tr>`}).join('');
-q('#ce').textContent=tx(bad?'42% of the orders are missing, and the limit is 10%. The run stops before the finished tables are touched, so the dashboards keep the last good state.':'All shown checks passed. The finished tables were replaced in one transaction, then checked again.');qa('[data-r]').forEach((b,i)=>b.setAttribute('aria-pressed',i==+bad))}
+q('#ce').textContent=tx(bad?'42% of the orders are missing, and the limit is 10%. The run stops before the finished tables are touched, so the dashboards keep the last good state.':'All shown checks passed. The finished tables were replaced in one transaction, then checked again.')}
 qa('[data-r]').forEach(b=>b.onclick=()=>run(b.dataset.r=='1'));run(true);
 /* Pictures of the real app with a made-up shop */
 const SH=tx([['overview','Overview: sales grew until December, but December lost money.'],['products','Products: which ones carry the shop, with margin and refunds.'],['marketing','Marketing: from visit to order, and what the ads cost per order.'],['customers','Customers: numbers instead of names, and who came back.']]);
-function shot(k){q('#si').src=`img/app-${SH[k][0]}.jpg`;q('#si').alt=SH[k][1];q('#sc').textContent=SH[k][1];q('#sf').href=`img/app-${SH[k][0]}.jpg`;qa('[data-p]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+function shot(k){press('p',k);q('#si').src=`img/app-${SH[k][0]}.jpg`;q('#si').alt=SH[k][1];q('#sc').textContent=SH[k][1];q('#sf').href=`img/app-${SH[k][0]}.jpg`}
 qa('[data-p]').forEach(b=>b.onclick=()=>shot(+b.dataset.p));shot(0);
 /* Simulated: tool names and result format are the real ones, the shop and the answer are made up */
 const TR=window.DE_TR||[
@@ -38,7 +40,7 @@ input: {"start_date": "2026-12-01",
         "end_date":   "2026-12-30"}</pre><br><small>Fixed Python code returns Google Ads for November and December</small><pre>{"cost": 697.90,  "orders": 26, "roas": 2.73}
 {"cost": 1788.82, "orders": 27, "roas": 0.99}</pre>`,
 `<small>Simulated answer, not written by a live model</small><div class="say"><p><b>December lost €103, mainly because of Google Ads.</b></p><p>Ad costs rose from €698 to €1,789, but orders from ads only from 26 to 27. Sales and gross margin were higher than in November.</p><p>Next step: check which campaign got the extra budget and lower it before January.</p></div>`];
-function tr(k){q('#to').innerHTML=TR[k];qa('[data-t]').forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+function tr(k){press('t',k);q('#to').innerHTML=TR[k]}
 qa('[data-t]').forEach(b=>b.onclick=()=>tr(+b.dataset.t));tr(3);
 /* Animated picture of pl_daily_load: step names, order and table counts are the real ones, the speed is not */
 (()=>{
