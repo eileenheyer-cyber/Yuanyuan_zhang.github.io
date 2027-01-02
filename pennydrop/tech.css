@@ -48,3 +48,10 @@
 .tech .seg button{position:relative;z-index:0}
 .tech .seg button[aria-pressed=true]{box-shadow:none}
 .tech .seg .mk{position:absolute;inset:0;z-index:-1;background:#fff;border-top:3px solid var(--blue)}
+/* One order in the three layers, side by side */
+.layers{margin-top:24px}.layers table{table-layout:fixed}.layers thead th b{display:block;color:var(--tx);font-size:17px}.layers small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.layers td span{overflow-wrap:anywhere}.layers thead th:last-child,.layers td:last-child{background:#F5F7FF}
+.calc{margin-top:16px;padding:18px 24px;border:1px solid var(--line);border-radius:14px}.calc p{margin:0}.calc p+p{margin-top:4px;color:var(--mut)}.calc .red{white-space:nowrap}
+.layers thead th:first-child{width:19%}.layers .nil{color:var(--mut)}
+@media(min-width:701px) and (max-width:1000px){.layers th,.layers td{padding-left:14px;padding-right:8px}.layers td span{font-size:13px}}
+@media(max-width:700px){.layers td:last-child{background:none}.layers .nil{display:none}.layers td{display:grid;grid-template-columns:76px minmax(0,1fr)}.layers td::before{grid-row:1/3}.layers td small{grid-column:2}.calc{padding:16px 18px}}

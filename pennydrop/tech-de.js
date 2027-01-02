@@ -1,15 +1,5 @@
 /* German texts for tech.js, used only by how-it-is-built-de.html. Key = English text in tech.js */
 window.DE={
-'0 means guest':'0 heißt Gast','text':'Text','text, with VAT':'Text, mit MwSt.','space, capitals':'Leerzeichen, Großbuchstaben','*guest':'*Gast','*number':'*Zahl','*one spelling':'*eine Schreibweise','*without VAT':'*ohne MwSt.','*purchase price':'*Einkaufspreis','*21.93 − 16.00':'*21.93 − 16.00',
-'Exactly what the shop sent':'Genau so, wie der Shop es liefert',
-'Amounts are still text and the email is written the way the customer typed it. If a figure looks wrong later, this is where you check it.':'Beträge sind noch Text, und die E-Mail steht so da, wie sie eingetippt wurde. Wirkt eine Zahl später falsch, lässt sie sich hier nachprüfen.',
-'Same order, clean types':'Dieselbe Bestellung, saubere Datentypen',
-'Text becomes numbers, empty values become NULL and emails get one spelling, so the same customer is not counted twice. Test orders are left out here.':'Aus Text werden Zahlen, leere Werte werden zu NULL, und E-Mails bekommen eine einheitliche Schreibweise. So wird niemand doppelt gezählt. Testbestellungen fallen hier weg.',
-'Ready to answer questions':'Bereit für Fragen',
-'The order line now has its cost and margin. The customer is only a number: no name, no email, no address.':'Die Bestellposition hat jetzt Kosten und Marge. Der Kunde ist nur noch eine Nummer: kein Name, keine E-Mail, keine Adresse.',
-'Example calculation':'Beispielrechnung','A decision, not a table':'Eine Entscheidung statt einer Tabelle',
-'€5.93 margin looks fine until the parcel and the payment fee are taken off. So this sale lost money, and the price needs to change.':'5,93 € Marge sehen gut aus, bis Paket und Zahlungsgebühr abgezogen sind. Dieser Verkauf hat also Geld gekostet, und der Preis muss sich ändern.',
-'Gross margin':'Rohertrag','from the mart':'aus dem Mart','Parcel':'Paket','Payment fee':'Zahlungsgebühr','Left':'Bleibt übrig','!loss':'!Verlust','Suggested price':'Vorgeschlagener Preis','*instead of €29':'*statt 29 €','€5.93':'5,93 €','−€5.50':'−5,50 €','−€0.82':'−0,82 €','−€0.39':'−0,39 €','€34':'34 €',
 'error':'Fehler',
 '42% of the orders are missing, and the limit is 10%. The run stops before the finished tables are touched, so the dashboards keep the last good state.':'42 % der Bestellungen fehlen, erlaubt sind 10 %. Der Lauf stoppt, bevor die fertigen Tabellen verändert werden. Die Dashboards behalten also den letzten guten Stand.',
 'All shown checks passed. The finished tables were replaced in one transaction, then checked again.':'Alle gezeigten Prüfungen sind bestanden. Die fertigen Tabellen wurden in einer Transaktion ersetzt und danach noch einmal geprüft.',
